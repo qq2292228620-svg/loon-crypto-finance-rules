@@ -1,0 +1,12 @@
+# Name: Maya (Philippines Digital Bank / formerly PayMaya)
+# Target Policy Group: 小众
+# Description: Maya Bank, Maya e-wallet, PayMaya gateway, and Voyager Innovations domains
+
+DOMAIN-SUFFIX,maya.ph
+DOMAIN-SUFFIX,mayabank.ph
+DOMAIN-SUFFIX,paymaya.com
+DOMAIN-SUFFIX,paymaya.ph
+DOMAIN-SUFFIX,mayabusiness.com
+DOMAIN-SUFFIX,voyagerinnovation.com
+DOMAIN-KEYWORD,paymaya
+DOMAIN-KEYWORD,mayabank

@@ -1,0 +1,25 @@
+# Niche Finance Rules (小众)
+# Recommended Loon Policy Group: 小众
+# Total Rules: 17
+# Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
+
+# --- Maya (Philippines Bank / PayMaya) (8) ---
+DOMAIN-SUFFIX,maya.ph
+DOMAIN-SUFFIX,mayabank.ph
+DOMAIN-SUFFIX,paymaya.com
+DOMAIN-SUFFIX,paymaya.ph
+DOMAIN-SUFFIX,mayabusiness.com
+DOMAIN-SUFFIX,voyagerinnovation.com
+DOMAIN-KEYWORD,paymaya
+DOMAIN-KEYWORD,mayabank
+
+# --- Ethena Pay (9) ---
+DOMAIN-SUFFIX,ethena.fi
+DOMAIN-SUFFIX,ethenapay.co
+DOMAIN-SUFFIX,ethenapay.com
+DOMAIN-SUFFIX,ethena.app
+DOMAIN-SUFFIX,ethena.xyz
+DOMAIN-SUFFIX,ethenafoundation.com
+DOMAIN,ethena-pay.ghost.io
+DOMAIN,ethena.ghost.io
+DOMAIN-KEYWORD,ethenapay

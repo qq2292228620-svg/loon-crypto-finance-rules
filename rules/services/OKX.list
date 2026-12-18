@@ -1,0 +1,16 @@
+# Name: OKX
+# Target Policy Group: 欧洲自选
+# Description: OKX / OKEx exchange, Web3 wallet, OKLink, and X Layer domains
+
+DOMAIN-SUFFIX,okx.com
+DOMAIN-SUFFIX,okex.com
+DOMAIN-SUFFIX,oklink.com
+DOMAIN-SUFFIX,okcoin.com
+DOMAIN-SUFFIX,okg.com
+DOMAIN-SUFFIX,okx.ac
+DOMAIN-SUFFIX,okx.cab
+DOMAIN-SUFFIX,okx-dns.com
+DOMAIN-SUFFIX,okx-dns1.com
+DOMAIN-SUFFIX,okx-dns2.com
+DOMAIN-SUFFIX,xlayer.tech
+DOMAIN,okx.com.cdn.cloudflare.net
