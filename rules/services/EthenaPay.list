@@ -1,5 +1,8 @@
 # Name: Ethena Pay
 # Target Policy Group: 小众
-# Scope: Ethena Pay web/API (pay.ethena.fi & api.ethena.fi via ethena.fi; ethenapay.co is mail/TXT-only with zero HTTP traffic)
+# Scope: Ethena Pay mobile API gateway (wallet.ethenapay-api.co via ethenapay-api.co), web/API (pay.ethena.fi & api.ethena.fi via ethena.fi), Ghost content host, and AppsFlyer deep link (ethenapay.co is mail/TXT-only, excluded)
 
+DOMAIN,ethena-pay.ghost.io
+DOMAIN,ethenapay.onelink.me
+DOMAIN-SUFFIX,ethenapay-api.co
 DOMAIN-SUFFIX,ethena.fi

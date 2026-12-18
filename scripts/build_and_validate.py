@@ -9,6 +9,7 @@ import ipaddress
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,9 +27,103 @@ DISALLOWED_REASON = {
 
 LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 TLD_RE = re.compile(r"^(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$")
+POLICY_HEADER_RE = re.compile(r"^# Target Policy Group: (.+)$")
 
-# Representative prefixes for suffix live-audit probing (non-exhaustive best-effort)
-LIVE_PROBE_PREFIXES = ("", "www.", "api.", "api2.", "api-web.", "static.", "img.", "cdn.", "s1.", "payments.", "pay.", "newshare.")
+DISALLOWED_PUBLIC_SUFFIXES = frozenset(
+    {
+        "co.uk",
+        "org.uk",
+        "ac.uk",
+        "gov.uk",
+        "me.uk",
+        "com.cn",
+        "net.cn",
+        "org.cn",
+        "gov.cn",
+        "com.au",
+        "co.jp",
+        "com.hk",
+        "com.sg",
+        "com.tw",
+        "com.ph",
+        "com.br",
+        "co.kr",
+        "co.nz",
+        "co.in",
+        "com.mx",
+        "com.tr",
+        "github.io",
+        "pages.dev",
+        "vercel.app",
+        "netlify.app",
+        "herokuapp.com",
+        "appspot.com",
+        "amazonaws.com",
+        "cloudfront.net",
+        "workers.dev",
+        "ghost.io",
+        "onelink.me",
+        "zendesk.com",
+    }
+)
+
+BOGON_V4 = (
+    ipaddress.IPv4Network("0.0.0.0/8"),
+    ipaddress.IPv4Network("10.0.0.0/8"),
+    ipaddress.IPv4Network("100.64.0.0/10"),
+    ipaddress.IPv4Network("127.0.0.0/8"),
+    ipaddress.IPv4Network("169.254.0.0/16"),
+    ipaddress.IPv4Network("172.16.0.0/12"),
+    ipaddress.IPv4Network("192.0.0.0/24"),
+    ipaddress.IPv4Network("192.0.2.0/24"),
+    ipaddress.IPv4Network("192.168.0.0/16"),
+    ipaddress.IPv4Network("198.18.0.0/15"),
+    ipaddress.IPv4Network("198.51.100.0/24"),
+    ipaddress.IPv4Network("203.0.113.0/24"),
+    ipaddress.IPv4Network("224.0.0.0/4"),
+    ipaddress.IPv4Network("240.0.0.0/4"),
+)
+
+BOGON_V6 = (
+    ipaddress.IPv6Network("::/128"),
+    ipaddress.IPv6Network("::1/128"),
+    ipaddress.IPv6Network("::ffff:0:0/96"),
+    ipaddress.IPv6Network("100::/64"),
+    ipaddress.IPv6Network("2001:db8::/32"),
+    ipaddress.IPv6Network("fc00::/7"),
+    ipaddress.IPv6Network("fe80::/10"),
+    ipaddress.IPv6Network("ff00::/8"),
+)
+
+KNOWN_PARKING_IPS = frozenset(
+    {
+        "3.33.130.190",
+        "3.33.139.32",
+        "15.197.148.33",
+        "99.83.176.46",
+        "99.83.224.181",
+        "166.117.53.61",
+        "170.33.12.185",
+    }
+)
+
+# Representative prefixes for suffix live-audit probing (prioritize active service hosts first)
+LIVE_PROBE_PREFIXES = (
+    "api.",
+    "www.",
+    "",
+    "api2.",
+    "api-web.",
+    "static.",
+    "img.",
+    "cdn.",
+    "s1.",
+    "payments.",
+    "pay.",
+    "wallet.",
+    "ton-connect-bridge.",
+    "newshare.",
+)
 
 BUNDLES = [
     {
@@ -38,7 +133,7 @@ BUNDLES = [
         "services": [
             ("Bitget Wallet (BitKeep)", "BitgetWallet.list"),
             ("Krak & Kraken", "Krak_Kraken.list"),
-            ("PayPal (UK / Europe & Core)", "PayPal.list"),
+            ("PayPal (UK & Core)", "PayPal.list"),
         ],
     },
     {
@@ -78,7 +173,7 @@ class RuleEntry:
         return f"{self.rule_type},{self.value}"
 
 
-def validate_domain(domain: str, source: str, lineno: int) -> None:
+def validate_domain(domain: str, rule_type: str, source: str, lineno: int) -> None:
     if len(domain) > 253 or domain != domain.lower():
         raise ValueError(f"{source}:{lineno}: invalid domain {domain!r}")
     labels = domain.split(".")
@@ -87,8 +182,69 @@ def validate_domain(domain: str, source: str, lineno: int) -> None:
     for label in labels:
         if not LABEL_RE.match(label):
             raise ValueError(f"{source}:{lineno}: invalid RFC 1035 label {label!r} in {domain!r}")
+        if label.startswith("xn--"):
+            payload = label[4:]
+            if not payload:
+                raise ValueError(f"{source}:{lineno}: empty punycode label {label!r} in {domain!r}")
+            try:
+                decoded = payload.encode("ascii").decode("punycode")
+            except UnicodeError as exc:
+                raise ValueError(
+                    f"{source}:{lineno}: invalid punycode label {label!r} in {domain!r}: {exc}"
+                ) from exc
+            if decoded.encode("punycode").decode("ascii").lower() != payload:
+                raise ValueError(
+                    f"{source}:{lineno}: non-canonical punycode label {label!r} in {domain!r}"
+                )
     if not TLD_RE.match(labels[-1]):
         raise ValueError(f"{source}:{lineno}: invalid or numeric TLD {labels[-1]!r} in {domain!r}")
+    if rule_type == "DOMAIN-SUFFIX" and domain in DISALLOWED_PUBLIC_SUFFIXES:
+        raise ValueError(
+            f"{source}:{lineno}: bare public suffix is forbidden as DOMAIN-SUFFIX: {domain!r}"
+        )
+
+
+def validate_ip_cidr(rule_type: str, value: str, source: str, lineno: int, line: str) -> None:
+    if "/" not in value:
+        raise ValueError(f"{source}:{lineno}: IP CIDR must include prefix length: {line!r}")
+    try:
+        net = (
+            ipaddress.IPv4Network(value, strict=True)
+            if rule_type == "IP-CIDR"
+            else ipaddress.IPv6Network(value, strict=True)
+        )
+    except ValueError as exc:
+        raise ValueError(f"{source}:{lineno}: invalid {rule_type} {value!r}: {exc}") from exc
+
+    if str(net) != value:
+        raise ValueError(
+            f"{source}:{lineno}: non-canonical {rule_type} {value!r} (expected {str(net)!r})"
+        )
+
+    min_prefix = 8 if rule_type == "IP-CIDR" else 32
+    if net.prefixlen < min_prefix:
+        raise ValueError(
+            f"{source}:{lineno}: overly broad {rule_type} (/{net.prefixlen} < /{min_prefix}): {line!r}"
+        )
+
+    if (
+        not net.is_global
+        or net.is_multicast
+        or net.is_private
+        or net.is_reserved
+        or net.is_loopback
+        or net.is_link_local
+        or net.is_unspecified
+    ):
+        raise ValueError(
+            f"{source}:{lineno}: non-global, multicast, or reserved {rule_type} is forbidden: {line!r}"
+        )
+
+    bogons = BOGON_V4 if rule_type == "IP-CIDR" else BOGON_V6
+    if any(net.overlaps(bogon) for bogon in bogons):
+        raise ValueError(
+            f"{source}:{lineno}: {rule_type} overlaps reserved bogon range: {line!r}"
+        )
 
 
 def validate_rule_line(line: str, service: str, source: str, lineno: int) -> RuleEntry:
@@ -112,44 +268,46 @@ def validate_rule_line(line: str, service: str, source: str, lineno: int) -> Rul
     if rule_type in {"DOMAIN", "DOMAIN-SUFFIX"}:
         if len(parts) != 2:
             raise ValueError(f"{source}:{lineno}: remote rule must not hardcode policy: {line!r}")
-        validate_domain(value, source, lineno)
+        validate_domain(value, rule_type, source, lineno)
     else:
         if len(parts) != 3 or parts[2] != "no-resolve":
             raise ValueError(
                 f"{source}:{lineno}: {rule_type} must explicitly specify 'no-resolve': {line!r}"
             )
-        if "/" not in value:
-            raise ValueError(f"{source}:{lineno}: IP CIDR must include prefix length: {line!r}")
-        try:
-            net = (
-                ipaddress.IPv4Network(value, strict=True)
-                if rule_type == "IP-CIDR"
-                else ipaddress.IPv6Network(value, strict=True)
-            )
-        except ValueError as exc:
-            raise ValueError(f"{source}:{lineno}: invalid {rule_type} {value!r}: {exc}") from exc
-        if net.prefixlen == 0 or not net.is_global:
-            raise ValueError(
-                f"{source}:{lineno}: non-global or wildcard {rule_type} is forbidden: {line!r}"
-            )
+        validate_ip_cidr(rule_type, value, source, lineno, line)
         option = parts[2]
 
     return RuleEntry(rule_type, value, option, service, source, lineno)
 
 
-def parse_service_file(path: Path, service_label: str) -> list[RuleEntry]:
+def parse_service_file(
+    path: Path, service_label: str, expected_policy: str | None = None
+) -> list[RuleEntry]:
+    source = str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
     raw_bytes = path.read_bytes()
     if raw_bytes.startswith(b"\xef\xbb\xbf"):
-        raise ValueError(f"{path}: UTF-8 BOM is not allowed")
+        raise ValueError(f"{source}: UTF-8 BOM is not allowed")
     if b"\r" in raw_bytes:
-        raise ValueError(f"{path}: CRLF line endings are not allowed; use LF")
+        raise ValueError(f"{source}: CRLF line endings are not allowed; use LF")
+    if not raw_bytes.endswith(b"\n"):
+        raise ValueError(f"{source}: file must end with a trailing LF newline")
 
-    source = str(path.relative_to(ROOT))
+    try:
+        text = raw_bytes.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"{source}: invalid UTF-8 encoding: {exc}") from exc
+
     entries: list[RuleEntry] = []
     seen_keys: dict[tuple[str, str], int] = {}
+    declared_policy: str | None = None
 
-    for lineno, raw_line in enumerate(raw_bytes.decode("utf-8").split("\n"), start=1):
-        if raw_line == "" or raw_line.startswith("#"):
+    for lineno, raw_line in enumerate(text.split("\n")[:-1], start=1):
+        if raw_line == "":
+            continue
+        if raw_line.startswith("#"):
+            match = POLICY_HEADER_RE.match(raw_line)
+            if match:
+                declared_policy = match.group(1).strip()
             continue
         entry = validate_rule_line(raw_line, service_label, source, lineno)
         key = (entry.rule_type, entry.value)
@@ -159,6 +317,12 @@ def parse_service_file(path: Path, service_label: str) -> list[RuleEntry]:
             )
         seen_keys[key] = lineno
         entries.append(entry)
+
+    if expected_policy is not None and declared_policy != expected_policy:
+        raise ValueError(
+            f"{source}: '# Target Policy Group:' mismatch "
+            f"(declared {declared_policy!r}, expected {expected_policy!r})"
+        )
 
     if not entries:
         raise ValueError(f"{source}: contains no active rules")
@@ -184,21 +348,23 @@ def entries_overlap(a: RuleEntry, b: RuleEntry) -> bool:
     return False
 
 
-def check_orphan_files() -> None:
-    registered_services = {filename for bundle in BUNDLES for _, filename in bundle["services"]}
-    actual_services = {p.name for p in SERVICES_DIR.glob("*.list")}
-    orphan_services = sorted(actual_services - registered_services)
-    missing_services = sorted(registered_services - actual_services)
+def check_orphan_files(
+    rules_dir: Path = RULES_DIR, services_dir: Path = SERVICES_DIR, bundles: list[dict] = BUNDLES
+) -> None:
+    registered_services = {filename for bundle in bundles for _, filename in bundle["services"]}
+    actual_service_entries = {p.name for p in services_dir.iterdir()}
+    orphan_services = sorted(actual_service_entries - registered_services)
+    missing_services = sorted(registered_services - actual_service_entries)
     if orphan_services:
-        raise ValueError(f"Unregistered orphan service files in rules/services/: {orphan_services}")
+        raise ValueError(f"Unregistered orphan entries in rules/services/: {orphan_services}")
     if missing_services:
         raise FileNotFoundError(f"Missing registered service files in rules/services/: {missing_services}")
 
-    expected_bundles = {bundle["output"].name for bundle in BUNDLES}
-    actual_bundles = {p.name for p in RULES_DIR.glob("*.list")}
-    orphan_bundles = sorted(actual_bundles - expected_bundles)
-    if orphan_bundles:
-        raise ValueError(f"Unregistered orphan bundle files in rules/: {orphan_bundles}")
+    expected_top = {bundle["output"].name for bundle in bundles} | {services_dir.name}
+    actual_top = {p.name for p in rules_dir.iterdir()}
+    orphan_top = sorted(actual_top - expected_top)
+    if orphan_top:
+        raise ValueError(f"Unregistered orphan entries in rules/: {orphan_top}")
 
 
 def check_intra_bundle_redundancy(bundle_name: str, entries: list[RuleEntry]) -> None:
@@ -254,52 +420,89 @@ def render_bundle(bundle: dict, entries: list[RuleEntry]) -> bytes:
     return ("\n".join(lines).rstrip() + "\n").encode("utf-8")
 
 
-def doh_has_address(hostname: str) -> bool:
+def doh_resolve_ips(hostname: str) -> tuple[str, list[str]]:
+    """Return (status, ips) where status in {'LIVE', 'PARKED', 'NXDOMAIN', 'NETWORK_ERROR'}."""
+    ips: list[str] = []
+    any_success = False
     for rtype in ("A", "AAAA"):
         url = f"https://cloudflare-dns.com/dns-query?name={hostname}&type={rtype}"
         req = urllib.request.Request(
             url,
-            headers={"Accept": "application/dns-json", "User-Agent": "loon-rule-auditor/1.0"},
+            headers={"Accept": "application/dns-json", "User-Agent": "loon-rule-auditor/2.0"},
         )
         try:
             with urllib.request.urlopen(req, timeout=8) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-                if data.get("Status") == 0 and any(
-                    ans.get("type") in {1, 5, 28} for ans in data.get("Answer", [])
-                ):
-                    return True
-        except Exception:
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError):
             continue
-    return False
+        any_success = True
+        if data.get("Status") == 0:
+            for ans in data.get("Answer", []):
+                if ans.get("type") in {1, 28} and ans.get("data"):
+                    ips.append(str(ans["data"]))
+
+    ips = list(dict.fromkeys(ips))
+    if not any_success:
+        return ("NETWORK_ERROR", [])
+    if not ips:
+        return ("NXDOMAIN", [])
+    if all(ip in KNOWN_PARKING_IPS for ip in ips):
+        return ("PARKED", ips)
+    return ("LIVE", ips)
 
 
-def probe_entry_live(entry: RuleEntry) -> tuple[RuleEntry, str | None]:
+def probe_entry_live(entry: RuleEntry) -> tuple[RuleEntry, str, str]:
     if entry.rule_type == "DOMAIN":
-        return entry, entry.value if doh_has_address(entry.value) else None
+        status, ips = doh_resolve_ips(entry.value)
+        detail = f"{entry.value} ({ips[0]})" if ips else entry.value
+        return (entry, status, detail)
     if entry.rule_type == "DOMAIN-SUFFIX":
+        saw_network_error = False
+        saw_parked = False
+        parked_detail = ""
         for prefix in LIVE_PROBE_PREFIXES:
             host = f"{prefix}{entry.value}"
-            if doh_has_address(host):
-                return entry, host
-        return entry, None
-    return entry, entry.value
+            status, ips = doh_resolve_ips(host)
+            if status == "LIVE":
+                return (entry, "LIVE", f"{host} ({ips[0]})")
+            if status == "PARKED":
+                saw_parked = True
+                parked_detail = f"{host} ({ips[0]})"
+            elif status == "NETWORK_ERROR":
+                saw_network_error = True
+        if saw_parked:
+            return (entry, "PARKED", parked_detail)
+        if saw_network_error:
+            return (entry, "NETWORK_ERROR", entry.value)
+        return (entry, "NXDOMAIN", entry.value)
+    return (entry, "LIVE", entry.value)
 
 
 def run_live_audit(bundle_entries: dict[str, list[RuleEntry]]) -> int:
     all_entries = [e for entries in bundle_entries.values() for e in entries]
-    dead: list[RuleEntry] = []
+    failures: list[tuple[RuleEntry, str, str]] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-        for entry, matched_host in pool.map(probe_entry_live, all_entries):
-            if matched_host:
-                print(f"LIVE  {entry.raw:38s} -> {matched_host}")
+        for entry, status, detail in pool.map(probe_entry_live, all_entries):
+            if status == "LIVE":
+                print(f"LIVE          {entry.raw:40s} -> {detail}")
             else:
-                print(f"DEAD? {entry.raw:38s} ({entry.source}:{entry.lineno})")
-                dead.append(entry)
-    if dead:
-        print(f"LIVE_AUDIT_FAILED ({len(dead)} unreachable rules)", file=sys.stderr)
+                print(f"{status:13s} {entry.raw:40s} ({entry.source}:{entry.lineno}) [{detail}]")
+                failures.append((entry, status, detail))
+    if failures:
+        print(f"LIVE_AUDIT_FAILED ({len(failures)} non-live rules)", file=sys.stderr)
         return 1
     print(f"LIVE_AUDIT_PASSED ({len(all_entries)}/{len(all_entries)} live)")
     return 0
+
+
+def atomic_write_bytes(output_path: Path, content_bytes: bytes) -> None:
+    tmp_path = output_path.with_suffix(output_path.suffix + ".tmp")
+    try:
+        tmp_path.write_bytes(content_bytes)
+        tmp_path.replace(output_path)
+    except Exception:
+        tmp_path.unlink(missing_ok=True)
+        raise
 
 
 def main() -> int:
@@ -324,7 +527,11 @@ def main() -> int:
     for bundle in BUNDLES:
         entries: list[RuleEntry] = []
         for label, filename in bundle["services"]:
-            entries.extend(parse_service_file(SERVICES_DIR / filename, label))
+            entries.extend(
+                parse_service_file(
+                    SERVICES_DIR / filename, label, expected_policy=bundle["policy_hint"]
+                )
+            )
         bundle_name = bundle["output"].name
         check_intra_bundle_redundancy(bundle_name, entries)
         bundle_entries[bundle_name] = entries
@@ -350,9 +557,7 @@ def main() -> int:
         return run_live_audit(bundle_entries)
 
     for output_path, content_bytes, count in rendered_outputs:
-        tmp_path = output_path.with_suffix(output_path.suffix + ".tmp")
-        tmp_path.write_bytes(content_bytes)
-        tmp_path.replace(output_path)
+        atomic_write_bytes(output_path, content_bytes)
         print(f"BUILT {output_path.relative_to(ROOT)} ({count} rules)")
 
     print("ALL_CHECKS_PASSED")

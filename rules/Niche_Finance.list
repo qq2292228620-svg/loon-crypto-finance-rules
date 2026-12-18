@@ -1,12 +1,21 @@
 # Niche Finance Rules (小众)
 # Recommended Loon Policy Group: 小众
-# Total Rules: 4
+# Total Rules: 9
 # Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
 # Layer Order: DOMAIN -> DOMAIN-SUFFIX -> IP-CIDR -> IP-CIDR6
 
-# === DOMAIN-SUFFIX (4) ===
+# === DOMAIN (4) ===
+# Ethena Pay
+DOMAIN,ethena-pay.ghost.io
+DOMAIN,ethenapay.onelink.me
+# Maya (Philippines Bank / PayMaya)
+DOMAIN,maya.onelink.me
+DOMAIN,paymaya.onelink.me
+
+# === DOMAIN-SUFFIX (5) ===
 # Ethena Pay
 DOMAIN-SUFFIX,ethena.fi
+DOMAIN-SUFFIX,ethenapay-api.co
 # Maya (Philippines Bank / PayMaya)
 DOMAIN-SUFFIX,maya.ph
 DOMAIN-SUFFIX,mayabank.ph

@@ -1,26 +1,35 @@
 # Name: Bitget Wallet (formerly BitKeep)
 # Target Policy Group: 英国自选
-# Scope: Bitget Wallet Web3/App, active bgw.global mirror, active BitKeep API/CDN, and static CDNs (does NOT hijack bitget.com CEX main domain; BWB merged into BGB in 2024-12, bwb.global kept only for active share links)
+# Scope: Bitget Wallet Web3/App, bgwapi.io WaaS/TON bridge, bgw.global mirror, exact active BitKeep API/CDN endpoints, and static CDNs (does NOT hijack bitget.com CEX main domain; BWB merged into BGB in 2024-12)
 
+DOMAIN,api-web.bitkeep.app
+DOMAIN,api-web.bitkeep.asia
+DOMAIN,api-web.bitkeep.biz
+DOMAIN,api-web.bitkeep.fun
+DOMAIN,api-web.bitkeep.life
+DOMAIN,api-web.bitkeep.top
+DOMAIN,api.bitkeep.vip
+DOMAIN,bitgetwallet.onelink.me
+DOMAIN,bitkeep.page
+DOMAIN,cdn.bitkeep.vip
+DOMAIN,cdn.jjdsn.biz
 DOMAIN,cdn.jjdsn.site
+DOMAIN,cdn.jjdsn.tech
+DOMAIN,cdn.jjdsn.xyz
+DOMAIN,fp-constantid.bitkeep.vip
+DOMAIN,newshare.bwb.global
 DOMAIN,share.bitkeep.shop
+DOMAIN,share.bwb.global
 DOMAIN,static-web.jjdsn.vip
 DOMAIN-SUFFIX,web3.bitget.com
 DOMAIN-SUFFIX,portal-web3.bitget.com
 DOMAIN-SUFFIX,bitgetwallet.io
 DOMAIN-SUFFIX,bgw.global
 DOMAIN-SUFFIX,bgw.live
-DOMAIN-SUFFIX,bwb.global
+DOMAIN-SUFFIX,bgwapi.io
 DOMAIN-SUFFIX,bgbstatic.com
 DOMAIN-SUFFIX,bitgetimg.com
 DOMAIN-SUFFIX,bgstatic.com
 DOMAIN-SUFFIX,bitkeep.com
 DOMAIN-SUFFIX,bitkeep.io
-DOMAIN-SUFFIX,bitkeep.app
-DOMAIN-SUFFIX,bitkeep.top
-DOMAIN-SUFFIX,bitkeep.asia
-DOMAIN-SUFFIX,bitkeep.biz
-DOMAIN-SUFFIX,bitkeep.fun
-DOMAIN-SUFFIX,bitkeep.life
-DOMAIN-SUFFIX,bitkeep.vip
 DOMAIN-SUFFIX,bknode.vip

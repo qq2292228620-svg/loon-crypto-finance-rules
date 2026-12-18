@@ -1,6 +1,6 @@
 # Name: Krak & Kraken
 # Target Policy Group: 英国自选
-# Scope: Krak app (krak.app/io/money), Kraken exchange (MiCA Ireland), Payward parent, CF Benchmarks, and xStocks tokenized equities
+# Scope: Krak app (krak.app/io/money), Kraken UK FCA-regulated exchange (Payward Ltd), Payward parent, and CF Benchmarks (xStocks excluded because UK retail is geo-restricted)
 
 DOMAIN-SUFFIX,krak.app
 DOMAIN-SUFFIX,krak.io
@@ -8,5 +8,3 @@ DOMAIN-SUFFIX,krak.money
 DOMAIN-SUFFIX,kraken.com
 DOMAIN-SUFFIX,payward.com
 DOMAIN-SUFFIX,cfbenchmarks.com
-DOMAIN-SUFFIX,xstocks.fi
-DOMAIN-SUFFIX,xstocks.com

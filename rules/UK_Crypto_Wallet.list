@@ -1,36 +1,45 @@
 # UK Crypto, Wallet & PayPal Rules (英国自选)
 # Recommended Loon Policy Group: 英国自选
-# Total Rules: 59
+# Total Rules: 49
 # Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
 # Layer Order: DOMAIN -> DOMAIN-SUFFIX -> IP-CIDR -> IP-CIDR6
 
-# === DOMAIN (4) ===
+# === DOMAIN (20) ===
 # Bitget Wallet (BitKeep)
+DOMAIN,api-web.bitkeep.app
+DOMAIN,api-web.bitkeep.asia
+DOMAIN,api-web.bitkeep.biz
+DOMAIN,api-web.bitkeep.fun
+DOMAIN,api-web.bitkeep.life
+DOMAIN,api-web.bitkeep.top
+DOMAIN,api.bitkeep.vip
+DOMAIN,bitgetwallet.onelink.me
+DOMAIN,bitkeep.page
+DOMAIN,cdn.bitkeep.vip
+DOMAIN,cdn.jjdsn.biz
 DOMAIN,cdn.jjdsn.site
+DOMAIN,cdn.jjdsn.tech
+DOMAIN,cdn.jjdsn.xyz
+DOMAIN,fp-constantid.bitkeep.vip
+DOMAIN,newshare.bwb.global
 DOMAIN,share.bitkeep.shop
+DOMAIN,share.bwb.global
 DOMAIN,static-web.jjdsn.vip
-# PayPal (UK / Europe & Core)
+# PayPal (UK & Core)
 DOMAIN,cdn.izettle.com
 
-# === DOMAIN-SUFFIX (55) ===
+# === DOMAIN-SUFFIX (29) ===
 # Bitget Wallet (BitKeep)
 DOMAIN-SUFFIX,bgbstatic.com
 DOMAIN-SUFFIX,bgstatic.com
 DOMAIN-SUFFIX,bgw.global
 DOMAIN-SUFFIX,bgw.live
+DOMAIN-SUFFIX,bgwapi.io
 DOMAIN-SUFFIX,bitgetimg.com
 DOMAIN-SUFFIX,bitgetwallet.io
-DOMAIN-SUFFIX,bitkeep.app
-DOMAIN-SUFFIX,bitkeep.asia
-DOMAIN-SUFFIX,bitkeep.biz
 DOMAIN-SUFFIX,bitkeep.com
-DOMAIN-SUFFIX,bitkeep.fun
 DOMAIN-SUFFIX,bitkeep.io
-DOMAIN-SUFFIX,bitkeep.life
-DOMAIN-SUFFIX,bitkeep.top
-DOMAIN-SUFFIX,bitkeep.vip
 DOMAIN-SUFFIX,bknode.vip
-DOMAIN-SUFFIX,bwb.global
 DOMAIN-SUFFIX,portal-web3.bitget.com
 DOMAIN-SUFFIX,web3.bitget.com
 # Krak & Kraken
@@ -40,34 +49,15 @@ DOMAIN-SUFFIX,krak.io
 DOMAIN-SUFFIX,krak.money
 DOMAIN-SUFFIX,kraken.com
 DOMAIN-SUFFIX,payward.com
-DOMAIN-SUFFIX,xstocks.com
-DOMAIN-SUFFIX,xstocks.fi
-# PayPal (UK / Europe & Core)
+# PayPal (UK & Core)
 DOMAIN-SUFFIX,braintree-api.com
 DOMAIN-SUFFIX,braintreegateway.com
 DOMAIN-SUFFIX,braintreepayments.com
 DOMAIN-SUFFIX,hyperwallet.com
 DOMAIN-SUFFIX,paypal-status.com
-DOMAIN-SUFFIX,paypal.at
-DOMAIN-SUFFIX,paypal.be
-DOMAIN-SUFFIX,paypal.ch
 DOMAIN-SUFFIX,paypal.co.uk
 DOMAIN-SUFFIX,paypal.com
-DOMAIN-SUFFIX,paypal.de
-DOMAIN-SUFFIX,paypal.dk
-DOMAIN-SUFFIX,paypal.es
-DOMAIN-SUFFIX,paypal.eu
-DOMAIN-SUFFIX,paypal.fi
-DOMAIN-SUFFIX,paypal.fr
-DOMAIN-SUFFIX,paypal.ie
-DOMAIN-SUFFIX,paypal.it
-DOMAIN-SUFFIX,paypal.lu
 DOMAIN-SUFFIX,paypal.me
-DOMAIN-SUFFIX,paypal.nl
-DOMAIN-SUFFIX,paypal.no
-DOMAIN-SUFFIX,paypal.pl
-DOMAIN-SUFFIX,paypal.pt
-DOMAIN-SUFFIX,paypal.se
 DOMAIN-SUFFIX,paypalobjects.com
 DOMAIN-SUFFIX,paypalworld.com
 DOMAIN-SUFFIX,zettle.com
