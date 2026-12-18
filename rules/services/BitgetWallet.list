@@ -1,24 +1,26 @@
 # Name: Bitget Wallet (formerly BitKeep)
 # Target Policy Group: 欧洲自选
-# Scope: Bitget Wallet / Web3 / BitKeep App & static CDN (does NOT hijack Bitget CEX main domain)
+# Scope: Bitget Wallet Web3/App, active bgw.global mirror, active BitKeep API/CDN, and static CDNs (does NOT hijack bitget.com CEX main domain; BWB merged into BGB in 2024-12, bwb.global kept only for active share links)
 
+DOMAIN,cdn.jjdsn.site
+DOMAIN,share.bitkeep.shop
+DOMAIN,static-web.jjdsn.vip
 DOMAIN-SUFFIX,web3.bitget.com
 DOMAIN-SUFFIX,portal-web3.bitget.com
 DOMAIN-SUFFIX,bitgetwallet.io
+DOMAIN-SUFFIX,bgw.global
 DOMAIN-SUFFIX,bgw.live
 DOMAIN-SUFFIX,bwb.global
 DOMAIN-SUFFIX,bgbstatic.com
 DOMAIN-SUFFIX,bitgetimg.com
-DOMAIN-SUFFIX,bitgetstatic.com
 DOMAIN-SUFFIX,bgstatic.com
 DOMAIN-SUFFIX,bitkeep.com
 DOMAIN-SUFFIX,bitkeep.io
 DOMAIN-SUFFIX,bitkeep.app
 DOMAIN-SUFFIX,bitkeep.top
 DOMAIN-SUFFIX,bitkeep.asia
+DOMAIN-SUFFIX,bitkeep.biz
 DOMAIN-SUFFIX,bitkeep.fun
 DOMAIN-SUFFIX,bitkeep.life
-DOMAIN-SUFFIX,bitkeep.org
-DOMAIN-SUFFIX,bitkeep.page
 DOMAIN-SUFFIX,bitkeep.vip
 DOMAIN-SUFFIX,bknode.vip

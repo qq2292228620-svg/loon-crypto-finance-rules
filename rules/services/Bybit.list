@@ -1,15 +1,13 @@
 # Name: Bybit
 # Target Policy Group: 欧洲自选
-# Scope: Bybit global/EU/NL exchange, Bybit Card, and active production API/CDN domains
+# Scope: Bybit global & Austria FMA MiCA EU exchange (bybit.eu; bybit.nl retired 2025-09-30), Bybit Card, and active production API/CDN domains
 
 DOMAIN-SUFFIX,bybit.com
 DOMAIN-SUFFIX,bybit.eu
-DOMAIN-SUFFIX,bybit.nl
 DOMAIN-SUFFIX,bybit-global.com
 DOMAIN-SUFFIX,bybitglobal.com
 DOMAIN-SUFFIX,bybitcard.com
 DOMAIN-SUFFIX,bybit.biz
-DOMAIN-SUFFIX,bybit.cloud
 DOMAIN-SUFFIX,bybit.org
 DOMAIN-SUFFIX,byapis.com
 DOMAIN-SUFFIX,bycsi.com

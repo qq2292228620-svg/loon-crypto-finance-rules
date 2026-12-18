@@ -1,8 +1,7 @@
 # Name: Maya (Philippines Digital Bank / formerly PayMaya)
 # Target Policy Group: 小众
-# Scope: Maya App, Maya Bank, Maya Center, and PayMaya active gateway/OAuth domains
+# Scope: Maya App/Web/Gateway (maya.ph), Maya Bank (mayabank.ph), and PayMaya legacy deep-link/OAuth/Sandbox compatibility (official.paymaya.com / api.paymaya.com; pg.paymaya.com deprecated in favor of pg.maya.ph)
 
 DOMAIN-SUFFIX,maya.ph
 DOMAIN-SUFFIX,mayabank.ph
-DOMAIN-SUFFIX,mayacenter.ph
 DOMAIN-SUFFIX,paymaya.com

@@ -1,29 +1,35 @@
 # Europe Crypto & Wallet Rules (欧洲自选)
 # Recommended Loon Policy Group: 欧洲自选
-# Total Rules: 74
+# Total Rules: 80
 # Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
 # Layer Order: DOMAIN -> DOMAIN-SUFFIX -> IP-CIDR -> IP-CIDR6
 
-# === DOMAIN (1) ===
-# Krak & Kraken
-DOMAIN,kraken.zendesk.com
+# === DOMAIN (6) ===
+# Bitget Wallet (BitKeep)
+DOMAIN,cdn.jjdsn.site
+DOMAIN,share.bitkeep.shop
+DOMAIN,static-web.jjdsn.vip
+# OKX
+DOMAIN,static.coinall.ltd
+DOMAIN,static.jingyunyilian.com
+# PayPal (Europe & Core)
+DOMAIN,cdn.izettle.com
 
-# === DOMAIN-SUFFIX (73) ===
+# === DOMAIN-SUFFIX (74) ===
 # Bitget Wallet (BitKeep)
 DOMAIN-SUFFIX,bgbstatic.com
 DOMAIN-SUFFIX,bgstatic.com
+DOMAIN-SUFFIX,bgw.global
 DOMAIN-SUFFIX,bgw.live
 DOMAIN-SUFFIX,bitgetimg.com
-DOMAIN-SUFFIX,bitgetstatic.com
 DOMAIN-SUFFIX,bitgetwallet.io
 DOMAIN-SUFFIX,bitkeep.app
 DOMAIN-SUFFIX,bitkeep.asia
+DOMAIN-SUFFIX,bitkeep.biz
 DOMAIN-SUFFIX,bitkeep.com
 DOMAIN-SUFFIX,bitkeep.fun
 DOMAIN-SUFFIX,bitkeep.io
 DOMAIN-SUFFIX,bitkeep.life
-DOMAIN-SUFFIX,bitkeep.org
-DOMAIN-SUFFIX,bitkeep.page
 DOMAIN-SUFFIX,bitkeep.top
 DOMAIN-SUFFIX,bitkeep.vip
 DOMAIN-SUFFIX,bknode.vip
@@ -34,10 +40,8 @@ DOMAIN-SUFFIX,web3.bitget.com
 DOMAIN-SUFFIX,byapis.com
 DOMAIN-SUFFIX,bybit-global.com
 DOMAIN-SUFFIX,bybit.biz
-DOMAIN-SUFFIX,bybit.cloud
 DOMAIN-SUFFIX,bybit.com
 DOMAIN-SUFFIX,bybit.eu
-DOMAIN-SUFFIX,bybit.nl
 DOMAIN-SUFFIX,bybit.org
 DOMAIN-SUFFIX,bybitcard.com
 DOMAIN-SUFFIX,bybitglobal.com
@@ -48,26 +52,25 @@ DOMAIN-SUFFIX,bytick.com
 DOMAIN-SUFFIX,cfbenchmarks.com
 DOMAIN-SUFFIX,krak.app
 DOMAIN-SUFFIX,krak.io
+DOMAIN-SUFFIX,krak.money
 DOMAIN-SUFFIX,kraken.com
-DOMAIN-SUFFIX,kraken.zone
 DOMAIN-SUFFIX,payward.com
-DOMAIN-SUFFIX,payward.io
+DOMAIN-SUFFIX,xstocks.com
+DOMAIN-SUFFIX,xstocks.fi
 # OKX
-DOMAIN-SUFFIX,okex.com
 DOMAIN-SUFFIX,okx-dns.com
 DOMAIN-SUFFIX,okx-dns1.com
 DOMAIN-SUFFIX,okx-dns2.com
 DOMAIN-SUFFIX,okx.ac
 DOMAIN-SUFFIX,okx.cab
 DOMAIN-SUFFIX,okx.com
+DOMAIN-SUFFIX,okx.pro
+DOMAIN-SUFFIX,okx.reise
 # PayPal (Europe & Core)
 DOMAIN-SUFFIX,braintree-api.com
 DOMAIN-SUFFIX,braintreegateway.com
 DOMAIN-SUFFIX,braintreepayments.com
 DOMAIN-SUFFIX,hyperwallet.com
-DOMAIN-SUFFIX,izettle.com
-DOMAIN-SUFFIX,paypal-corp.com
-DOMAIN-SUFFIX,paypal-europe.com
 DOMAIN-SUFFIX,paypal-status.com
 DOMAIN-SUFFIX,paypal.at
 DOMAIN-SUFFIX,paypal.be
@@ -75,15 +78,20 @@ DOMAIN-SUFFIX,paypal.ch
 DOMAIN-SUFFIX,paypal.co.uk
 DOMAIN-SUFFIX,paypal.com
 DOMAIN-SUFFIX,paypal.de
+DOMAIN-SUFFIX,paypal.dk
 DOMAIN-SUFFIX,paypal.es
 DOMAIN-SUFFIX,paypal.eu
+DOMAIN-SUFFIX,paypal.fi
 DOMAIN-SUFFIX,paypal.fr
 DOMAIN-SUFFIX,paypal.ie
 DOMAIN-SUFFIX,paypal.it
+DOMAIN-SUFFIX,paypal.lu
 DOMAIN-SUFFIX,paypal.me
 DOMAIN-SUFFIX,paypal.nl
+DOMAIN-SUFFIX,paypal.no
 DOMAIN-SUFFIX,paypal.pl
+DOMAIN-SUFFIX,paypal.pt
 DOMAIN-SUFFIX,paypal.se
 DOMAIN-SUFFIX,paypalobjects.com
-DOMAIN-SUFFIX,pypl.com
+DOMAIN-SUFFIX,paypalworld.com
 DOMAIN-SUFFIX,zettle.com

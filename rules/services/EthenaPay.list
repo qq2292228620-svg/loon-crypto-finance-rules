@@ -1,6 +1,5 @@
 # Name: Ethena Pay
 # Target Policy Group: 小众
-# Scope: Ethena Pay app/API (pay.ethena.fi / api.ethena.fi via ethena.fi) and verified ethenapay.co
+# Scope: Ethena Pay web/API (pay.ethena.fi & api.ethena.fi via ethena.fi; ethenapay.co is mail/TXT-only with zero HTTP traffic)
 
 DOMAIN-SUFFIX,ethena.fi
-DOMAIN-SUFFIX,ethenapay.co

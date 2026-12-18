@@ -1,15 +1,15 @@
 # Name: PayPal (Europe & Core)
 # Target Policy Group: 欧洲自选
-# Scope: PayPal core/EU domains, PayPalObjects CDN, Zettle EU POS, Hyperwallet, and core Braintree APIs
+# Scope: PayPal core, PayPal World, Luxembourg HQ (.lu) & active EU country domains, PayPalObjects CDN, PayPal Point of Sale (formerly Zettle), Hyperwallet, and active Braintree APIs
 
+DOMAIN,cdn.izettle.com
 DOMAIN-SUFFIX,paypal.com
 DOMAIN-SUFFIX,paypalobjects.com
 DOMAIN-SUFFIX,paypal.me
-DOMAIN-SUFFIX,pypl.com
-DOMAIN-SUFFIX,paypal-corp.com
+DOMAIN-SUFFIX,paypalworld.com
 DOMAIN-SUFFIX,paypal-status.com
-DOMAIN-SUFFIX,paypal-europe.com
 DOMAIN-SUFFIX,paypal.eu
+DOMAIN-SUFFIX,paypal.lu
 DOMAIN-SUFFIX,paypal.de
 DOMAIN-SUFFIX,paypal.co.uk
 DOMAIN-SUFFIX,paypal.fr
@@ -22,9 +22,12 @@ DOMAIN-SUFFIX,paypal.ch
 DOMAIN-SUFFIX,paypal.pl
 DOMAIN-SUFFIX,paypal.be
 DOMAIN-SUFFIX,paypal.se
+DOMAIN-SUFFIX,paypal.pt
+DOMAIN-SUFFIX,paypal.dk
+DOMAIN-SUFFIX,paypal.no
+DOMAIN-SUFFIX,paypal.fi
 DOMAIN-SUFFIX,braintree-api.com
 DOMAIN-SUFFIX,braintreegateway.com
 DOMAIN-SUFFIX,braintreepayments.com
 DOMAIN-SUFFIX,zettle.com
-DOMAIN-SUFFIX,izettle.com
 DOMAIN-SUFFIX,hyperwallet.com

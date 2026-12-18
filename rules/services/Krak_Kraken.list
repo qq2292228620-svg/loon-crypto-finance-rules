@@ -1,12 +1,12 @@
 # Name: Krak & Kraken
 # Target Policy Group: 欧洲自选
-# Scope: Krak app, Kraken exchange, Payward parent infrastructure, CF Benchmarks, and Kraken Zendesk
+# Scope: Krak app (krak.app/io/money), Kraken exchange (MiCA Ireland), Payward parent, CF Benchmarks, and xStocks tokenized equities
 
-DOMAIN,kraken.zendesk.com
 DOMAIN-SUFFIX,krak.app
 DOMAIN-SUFFIX,krak.io
+DOMAIN-SUFFIX,krak.money
 DOMAIN-SUFFIX,kraken.com
-DOMAIN-SUFFIX,kraken.zone
 DOMAIN-SUFFIX,payward.com
-DOMAIN-SUFFIX,payward.io
 DOMAIN-SUFFIX,cfbenchmarks.com
+DOMAIN-SUFFIX,xstocks.fi
+DOMAIN-SUFFIX,xstocks.com

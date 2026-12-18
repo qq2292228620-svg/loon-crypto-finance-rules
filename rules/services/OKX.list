@@ -1,9 +1,12 @@
 # Name: OKX
 # Target Policy Group: 欧洲自选
-# Scope: OKX exchange, OKEx legacy redirect, and OKX App DNS/fallback domains
+# Scope: OKX main & Malta MiCA EEA portals (okx.com / my.okx.com / eea.okx.com), active mirrors/CDNs, and OKX App DNS domains (okx.eu is third-party, intentionally excluded)
 
+DOMAIN,static.coinall.ltd
+DOMAIN,static.jingyunyilian.com
 DOMAIN-SUFFIX,okx.com
-DOMAIN-SUFFIX,okex.com
+DOMAIN-SUFFIX,okx.pro
+DOMAIN-SUFFIX,okx.reise
 DOMAIN-SUFFIX,okx.ac
 DOMAIN-SUFFIX,okx.cab
 DOMAIN-SUFFIX,okx-dns.com
