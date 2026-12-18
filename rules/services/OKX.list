@@ -1,5 +1,5 @@
 # Name: OKX
-# Target Policy Group: 欧洲自选
+# Target Policy Group: 欧盟自选
 # Scope: OKX main & Malta MiCA EEA portals (okx.com / my.okx.com / eea.okx.com), active mirrors/CDNs, and OKX App DNS domains (okx.eu is third-party, intentionally excluded)
 
 DOMAIN,static.coinall.ltd

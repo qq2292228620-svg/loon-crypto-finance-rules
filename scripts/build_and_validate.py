@@ -32,15 +32,22 @@ LIVE_PROBE_PREFIXES = ("", "www.", "api.", "api2.", "api-web.", "static.", "img.
 
 BUNDLES = [
     {
-        "output": RULES_DIR / "Europe_Crypto_Wallet.list",
-        "title": "Europe Crypto & Wallet Rules (欧洲自选)",
-        "policy_hint": "欧洲自选",
+        "output": RULES_DIR / "UK_Crypto_Wallet.list",
+        "title": "UK Crypto, Wallet & PayPal Rules (英国自选)",
+        "policy_hint": "英国自选",
         "services": [
             ("Bitget Wallet (BitKeep)", "BitgetWallet.list"),
             ("Krak & Kraken", "Krak_Kraken.list"),
+            ("PayPal (UK / Europe & Core)", "PayPal.list"),
+        ],
+    },
+    {
+        "output": RULES_DIR / "EU_Exchanges.list",
+        "title": "EU MiCA Exchanges Rules (欧盟自选)",
+        "policy_hint": "欧盟自选",
+        "services": [
             ("OKX", "OKX.list"),
             ("Bybit", "Bybit.list"),
-            ("PayPal (Europe & Core)", "PayPal.list"),
         ],
     },
     {

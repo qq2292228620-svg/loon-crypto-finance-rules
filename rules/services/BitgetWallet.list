@@ -1,5 +1,5 @@
 # Name: Bitget Wallet (formerly BitKeep)
-# Target Policy Group: 欧洲自选
+# Target Policy Group: 英国自选
 # Scope: Bitget Wallet Web3/App, active bgw.global mirror, active BitKeep API/CDN, and static CDNs (does NOT hijack bitget.com CEX main domain; BWB merged into BGB in 2024-12, bwb.global kept only for active share links)
 
 DOMAIN,cdn.jjdsn.site

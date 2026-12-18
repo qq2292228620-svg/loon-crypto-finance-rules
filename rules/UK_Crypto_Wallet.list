@@ -1,21 +1,18 @@
-# Europe Crypto & Wallet Rules (欧洲自选)
-# Recommended Loon Policy Group: 欧洲自选
-# Total Rules: 80
+# UK Crypto, Wallet & PayPal Rules (英国自选)
+# Recommended Loon Policy Group: 英国自选
+# Total Rules: 59
 # Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
 # Layer Order: DOMAIN -> DOMAIN-SUFFIX -> IP-CIDR -> IP-CIDR6
 
-# === DOMAIN (6) ===
+# === DOMAIN (4) ===
 # Bitget Wallet (BitKeep)
 DOMAIN,cdn.jjdsn.site
 DOMAIN,share.bitkeep.shop
 DOMAIN,static-web.jjdsn.vip
-# OKX
-DOMAIN,static.coinall.ltd
-DOMAIN,static.jingyunyilian.com
-# PayPal (Europe & Core)
+# PayPal (UK / Europe & Core)
 DOMAIN,cdn.izettle.com
 
-# === DOMAIN-SUFFIX (74) ===
+# === DOMAIN-SUFFIX (55) ===
 # Bitget Wallet (BitKeep)
 DOMAIN-SUFFIX,bgbstatic.com
 DOMAIN-SUFFIX,bgstatic.com
@@ -36,18 +33,6 @@ DOMAIN-SUFFIX,bknode.vip
 DOMAIN-SUFFIX,bwb.global
 DOMAIN-SUFFIX,portal-web3.bitget.com
 DOMAIN-SUFFIX,web3.bitget.com
-# Bybit
-DOMAIN-SUFFIX,byapis.com
-DOMAIN-SUFFIX,bybit-global.com
-DOMAIN-SUFFIX,bybit.biz
-DOMAIN-SUFFIX,bybit.com
-DOMAIN-SUFFIX,bybit.eu
-DOMAIN-SUFFIX,bybit.org
-DOMAIN-SUFFIX,bybitcard.com
-DOMAIN-SUFFIX,bybitglobal.com
-DOMAIN-SUFFIX,bycbe.com
-DOMAIN-SUFFIX,bycsi.com
-DOMAIN-SUFFIX,bytick.com
 # Krak & Kraken
 DOMAIN-SUFFIX,cfbenchmarks.com
 DOMAIN-SUFFIX,krak.app
@@ -57,16 +42,7 @@ DOMAIN-SUFFIX,kraken.com
 DOMAIN-SUFFIX,payward.com
 DOMAIN-SUFFIX,xstocks.com
 DOMAIN-SUFFIX,xstocks.fi
-# OKX
-DOMAIN-SUFFIX,okx-dns.com
-DOMAIN-SUFFIX,okx-dns1.com
-DOMAIN-SUFFIX,okx-dns2.com
-DOMAIN-SUFFIX,okx.ac
-DOMAIN-SUFFIX,okx.cab
-DOMAIN-SUFFIX,okx.com
-DOMAIN-SUFFIX,okx.pro
-DOMAIN-SUFFIX,okx.reise
-# PayPal (Europe & Core)
+# PayPal (UK / Europe & Core)
 DOMAIN-SUFFIX,braintree-api.com
 DOMAIN-SUFFIX,braintreegateway.com
 DOMAIN-SUFFIX,braintreepayments.com

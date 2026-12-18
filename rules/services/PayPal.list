@@ -1,5 +1,5 @@
-# Name: PayPal (Europe & Core)
-# Target Policy Group: 欧洲自选
+# Name: PayPal (UK / Europe & Core)
+# Target Policy Group: 英国自选
 # Scope: PayPal core, PayPal World, Luxembourg HQ (.lu) & active EU country domains, PayPalObjects CDN, PayPal Point of Sale (formerly Zettle), Hyperwallet, and active Braintree APIs
 
 DOMAIN,cdn.izettle.com
