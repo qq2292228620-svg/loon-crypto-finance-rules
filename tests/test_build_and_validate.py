@@ -178,6 +178,17 @@ class TestLiveAuditSemantics(unittest.TestCase):
         self.assertEqual(status, "NETWORK_ERROR")
         self.assertEqual(ips, [])
 
+    def test_partial_a_failure_with_empty_aaaa_reports_network_error(self) -> None:
+        # First query (A) fails twice, second query (AAAA) returns empty NOERROR -> must not misreport NXDOMAIN
+        empty_aaaa = self._mock_doh_factory({"Status": 0, "Answer": []})()
+        with mock.patch(
+            "urllib.request.urlopen",
+            side_effect=[TimeoutError("a1"), TimeoutError("a2"), empty_aaaa],
+        ):
+            status, ips = bv.doh_resolve_ips("ipv4only.example.com")
+        self.assertEqual(status, "NETWORK_ERROR")
+        self.assertEqual(ips, [])
+
 
 if __name__ == "__main__":
     unittest.main()

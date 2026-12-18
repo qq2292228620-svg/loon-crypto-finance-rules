@@ -8,55 +8,43 @@
 ## 快速导入（Loon 订阅规则 URL）
 
 > **更新延迟与镜像选型提醒**：
-> - **首选 GitHub Raw**（`max-age=300`，仅 5 分钟缓存；需在 Loon 中让 `raw.githubusercontent.com` 走代理更新）。
-> - 若国内直连超时，可使用 **jsDelivr 镜像**：**强烈建议使用不可变版本链接（如 `@v2.0.0`）**；若直接订阅可变分支 `@main`，jsDelivr 会下发 `Cache-Control: public, max-age=604800, s-maxage=43200`（**边缘节点缓存 12 小时、客户端缓存头最高 7 天**），更新后需在浏览器访问 `purge.jsdelivr.net` 对应路径清缓存并在 Loon 中手动强刷。
+> - **首选 GitHub Raw**（`max-age=300`，仅 5 分钟缓存；自动追踪 `main` 最新更新，需在 Loon 中让 `raw.githubusercontent.com` 走代理更新）。
+> - 若国内直连 GitHub 超时，请使用下方 **jsDelivr 不可变版本镜像（`@v2.0.0`，`immutable` 永久一致，无边缘脏缓存漂移）**；请避免直接使用 `fastly.jsdelivr.net/...@main/...`，因其边缘缓存长达 12 小时且客户端缓存头最高 7 天（`max-age=604800`）。
 
 ### 1. 英国自选策略组（49 条）
 覆盖：**Kraken**、**Krak**、**Bitget Wallet (BitKeep)**、**PayPal（UK 与核心）**
 
-- **GitHub Raw（首选，5 分钟缓存）**：
+- **GitHub Raw（首选，自动追踪最新，5 分钟缓存）**：
 ```text
 https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/UK_Crypto_Wallet.list
 ```
-- **jsDelivr（不可变版本镜像，推荐国内免缓存漂移）**：
+- **jsDelivr（国内不可变版本镜像，推荐防脏缓存）**：
 ```text
 https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.0.0/rules/UK_Crypto_Wallet.list
-```
-- **jsDelivr（`@main` 追踪分支，存在最长 12h 边缘 / 7d 客户端缓存）**：
-```text
-https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@main/rules/UK_Crypto_Wallet.list
 ```
 
 ### 2. 欧盟自选策略组（15 条）
 覆盖：**OKX**、**Bybit**
 
-- **GitHub Raw（首选，5 分钟缓存）**：
+- **GitHub Raw（首选，自动追踪最新，5 分钟缓存）**：
 ```text
 https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/EU_Exchanges.list
 ```
-- **jsDelivr（不可变版本镜像，推荐国内免缓存漂移）**：
+- **jsDelivr（国内不可变版本镜像，推荐防脏缓存）**：
 ```text
 https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.0.0/rules/EU_Exchanges.list
-```
-- **jsDelivr（`@main` 追踪分支，存在最长 12h 边缘 / 7d 客户端缓存）**：
-```text
-https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@main/rules/EU_Exchanges.list
 ```
 
 ### 3. 小众策略组（9 条）
 覆盖：**Maya（菲律宾银行 / PayMaya）**、**Ethena Pay（含 App 生产网关 `ethenapay-api.co`）**
 
-- **GitHub Raw（首选，5 分钟缓存）**：
+- **GitHub Raw（首选，自动追踪最新，5 分钟缓存）**：
 ```text
 https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/Niche_Finance.list
 ```
-- **jsDelivr（不可变版本镜像，推荐国内免缓存漂移）**：
+- **jsDelivr（国内不可变版本镜像，推荐防脏缓存）**：
 ```text
 https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.0.0/rules/Niche_Finance.list
-```
-- **jsDelivr（`@main` 追踪分支，存在最长 12h 边缘 / 7d 客户端缓存）**：
-```text
-https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@main/rules/Niche_Finance.list
 ```
 
 ---
@@ -67,7 +55,7 @@ https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@main/r
 1. 打开 Loon -> **配置** -> **订阅规则**（旧版称「远程规则」）-> 点击右上角 `+`。
 2. 粘贴上方三个 URL，**策略** 分别选择你本地已存在的 `英国自选`、`欧盟自选` 和 `小众` 策略组（导入后可对照上方条数 `49 / 15 / 9` 核验是否同步到最新版）。
 3. **规则优先级排查（必看）**：
-   - Loon 官方规则匹配优先级为：**本地 `[Rule]` / 插件 `[Plugin]` 内规则 > 订阅规则 `[Remote Rule]` > `FINAL`**（目标为域名时先走域名规则，未命中才解析 IP 规则）。
+   - Loon 官方规则匹配优先级为：**本地 `[Rule]` > 插件 `[Plugin]` 内规则 > 订阅规则 `[Remote Rule]` > `FINAL`**（目标为域名时先走域名规则，未命中才解析 IP 规则）。
    - 请将这三条拖动到**订阅规则列表最顶部**（位于所有第三方大规则集，如 `Global`、`Proxy`、机场自带规则之上）。
    - 同时检查**本地 `[Rule]`** 以及**已启用的第三方插件**中是否包含 PayPal / OKX / Bybit / Kraken 规则，因为本地规则和插件规则都会无条件截胡订阅规则。
 

@@ -423,29 +423,36 @@ def render_bundle(bundle: dict, entries: list[RuleEntry]) -> bytes:
 def doh_resolve_ips(hostname: str) -> tuple[str, list[str]]:
     """Return (status, ips) where status in {'LIVE', 'PARKED', 'NXDOMAIN', 'NETWORK_ERROR'}."""
     ips: list[str] = []
-    any_success = False
+    had_error = False
     for rtype in ("A", "AAAA"):
         url = f"https://cloudflare-dns.com/dns-query?name={hostname}&type={rtype}"
         req = urllib.request.Request(
             url,
             headers={"Accept": "application/dns-json", "User-Agent": "loon-rule-auditor/2.0"},
         )
-        try:
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError):
+        data = None
+        for _attempt in range(2):
+            try:
+                with urllib.request.urlopen(req, timeout=8) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                break
+            except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError):
+                continue
+        if data is None:
+            had_error = True
             continue
-        any_success = True
-        if data.get("Status") == 0:
+        status_code = data.get("Status")
+        if status_code not in {0, 3}:
+            had_error = True
+            continue
+        if status_code == 0:
             for ans in data.get("Answer", []):
                 if ans.get("type") in {1, 28} and ans.get("data"):
                     ips.append(str(ans["data"]))
 
     ips = list(dict.fromkeys(ips))
-    if not any_success:
-        return ("NETWORK_ERROR", [])
     if not ips:
-        return ("NXDOMAIN", [])
+        return ("NETWORK_ERROR" if had_error else "NXDOMAIN", [])
     if all(ip in KNOWN_PARKING_IPS for ip in ips):
         return ("PARKED", ips)
     return ("LIVE", ips)
