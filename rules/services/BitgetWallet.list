@@ -1,40 +1,24 @@
 # Name: Bitget Wallet (formerly BitKeep)
 # Target Policy Group: 欧洲自选
-# Description: Bitget Wallet Web3 / App / API / Static CDN domains
+# Scope: Bitget Wallet / Web3 / BitKeep App & static CDN (does NOT hijack Bitget CEX main domain)
 
-DOMAIN-SUFFIX,bitget.com
-DOMAIN-SUFFIX,bitget.site
-DOMAIN-SUFFIX,bitget.cloud
-DOMAIN-SUFFIX,bitgetpro.site
-DOMAIN-SUFFIX,bitgetapps.com
+DOMAIN-SUFFIX,web3.bitget.com
+DOMAIN-SUFFIX,portal-web3.bitget.com
+DOMAIN-SUFFIX,bitgetwallet.io
+DOMAIN-SUFFIX,bgw.live
+DOMAIN-SUFFIX,bwb.global
+DOMAIN-SUFFIX,bgbstatic.com
 DOMAIN-SUFFIX,bitgetimg.com
 DOMAIN-SUFFIX,bitgetstatic.com
 DOMAIN-SUFFIX,bgstatic.com
-DOMAIN-SUFFIX,bitgetwallet.com
-DOMAIN-SUFFIX,bitgetwallet.io
-DOMAIN-SUFFIX,bgw.live
 DOMAIN-SUFFIX,bitkeep.com
 DOMAIN-SUFFIX,bitkeep.io
-DOMAIN-SUFFIX,bitkeep.top
 DOMAIN-SUFFIX,bitkeep.app
+DOMAIN-SUFFIX,bitkeep.top
 DOMAIN-SUFFIX,bitkeep.asia
-DOMAIN-SUFFIX,bitkeep.biz
-DOMAIN-SUFFIX,bitkeep.buzz
 DOMAIN-SUFFIX,bitkeep.fun
 DOMAIN-SUFFIX,bitkeep.life
-DOMAIN-SUFFIX,bitkeep.me
 DOMAIN-SUFFIX,bitkeep.org
 DOMAIN-SUFFIX,bitkeep.page
 DOMAIN-SUFFIX,bitkeep.vip
 DOMAIN-SUFFIX,bknode.vip
-DOMAIN-SUFFIX,bjxnyj.com
-DOMAIN-SUFFIX,jjdsn.vip
-DOMAIN-SUFFIX,jjdsn.biz
-DOMAIN-SUFFIX,jjdsn.site
-DOMAIN-SUFFIX,jjdsn.tech
-DOMAIN-SUFFIX,jjdsn.xyz
-DOMAIN,api-web.chainnear.com
-DOMAIN,api-web.wwmxd.info
-DOMAIN,api-web.wwmxd.site
-DOMAIN-KEYWORD,bitkeep
-DOMAIN-KEYWORD,bitget
