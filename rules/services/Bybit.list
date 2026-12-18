@@ -1,9 +1,17 @@
 # Name: Bybit
 # Target Policy Group: 欧盟自选
-# Scope: Bybit global & Austria FMA MiCA EU exchange (bybit.eu; bybit.nl retired 2025-09-30), Bybit Card, and active production API/CDN domains (bad-cert bybit.biz and non-EU wildcard bybit.org excluded)
+# Scope: Bybit global & Austria FMA MiCA EU exchange (bybit.eu; bybit.nl kept for 301 migration), Bybit Card, active V5 API/CDN suffixes, Ada AI support SDK, Zendesk tenant, and AASA-verified Global & EU deep links (bad-cert bare bybit.biz narrowed to api.bybit.biz)
 
+DOMAIN,api.bybit.biz
+DOMAIN,bybit-eu.onelink.me
+DOMAIN,bybit.ada.support
+DOMAIN,bybit.onelink.me
+DOMAIN,bybit.zendesk.com
 DOMAIN-SUFFIX,bybit.com
 DOMAIN-SUFFIX,bybit.eu
+DOMAIN-SUFFIX,bybit.nl
+DOMAIN-SUFFIX,bybit.org
+DOMAIN-SUFFIX,bybit.cloud
 DOMAIN-SUFFIX,bybit-global.com
 DOMAIN-SUFFIX,bybitglobal.com
 DOMAIN-SUFFIX,bybitcard.com

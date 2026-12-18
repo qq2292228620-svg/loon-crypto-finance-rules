@@ -25,7 +25,18 @@ class TestDomainAndRuleValidation(unittest.TestCase):
         self.assertEqual(e2.raw, "DOMAIN-SUFFIX,paypal.co.uk")
 
     def test_rejects_public_suffixes(self) -> None:
-        for suffix in ("co.uk", "com.cn", "github.io", "onelink.me", "ghost.io"):
+        for suffix in (
+            "co.uk",
+            "com.cn",
+            "github.io",
+            "onelink.me",
+            "ghost.io",
+            "ada.support",
+            "app.link",
+            "smooch.io",
+            "salesforce-scrt.com",
+            "statuspage.io",
+        ):
             with self.subTest(suffix=suffix):
                 with self.assertRaises(ValueError):
                     bv.validate_rule_line(f"DOMAIN-SUFFIX,{suffix}", "Test", "Test.list", 1)

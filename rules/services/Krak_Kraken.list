@@ -1,10 +1,27 @@
 # Name: Krak & Kraken
 # Target Policy Group: 英国自选
-# Scope: Krak app (krak.app/io/money), Kraken UK FCA-regulated exchange (Payward Ltd), Payward parent, and CF Benchmarks (xStocks excluded because UK retail is geo-restricted)
+# Scope: Krak app (krak.app/io/money), Kraken UK FCA-regulated exchange (Payward Ltd), Payward parent, CF Benchmarks, AASA-verified deep links, and Kraken-exclusive Zendesk/Smooch/Cloud endpoints (xStocks excluded because UK retail is geo-restricted; kraken.statuspage.io is unrelated Kraken.io)
 
+DOMAIN,628302a47eb2e700f58cdf5e.config.smooch.io
+DOMAIN,a6636gw1tl.execute-api.eu-west-1.amazonaws.com
+DOMAIN,d1485turnoiw4i.cloudfront.net
+DOMAIN,e919c99710948418a86ab6298cbae3dc.r2.cloudflarestorage.com
+DOMAIN,kraken-alternate.app.link
+DOMAIN,kraken-pro-c1356.appspot.com
+DOMAIN,kraken-pro-c1356.firebaseapp.com
+DOMAIN,kraken.app.link
+DOMAIN,kraken.onelink.me
+DOMAIN,kraken.zendesk.com
+DOMAIN,kraken1573777824.zendesk.com
+DOMAIN,krakenpro-alternate.app.link
+DOMAIN,krakenpro.app.link
+DOMAIN,krakenpro.onelink.me
+DOMAIN,kwallet.onelink.me
+DOMAIN,payward.zendesk.com
 DOMAIN-SUFFIX,krak.app
 DOMAIN-SUFFIX,krak.io
 DOMAIN-SUFFIX,krak.money
 DOMAIN-SUFFIX,kraken.com
+DOMAIN-SUFFIX,kraken.onl
 DOMAIN-SUFFIX,payward.com
 DOMAIN-SUFFIX,cfbenchmarks.com

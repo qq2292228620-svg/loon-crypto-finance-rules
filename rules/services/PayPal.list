@@ -1,16 +1,20 @@
 # Name: PayPal (UK & Core)
 # Target Policy Group: 英国自选
-# Scope: PayPal core, PayPal UK Ltd (.co.uk), PayPal World, PayPalObjects CDN, PayPal Point of Sale (formerly Zettle, plus cdn.izettle.com), Hyperwallet, and active Braintree APIs (non-UK EU country domains excluded to prevent cross-entity risk)
+# Scope: PayPal core, PayPal UK Ltd (.co.uk), PayPal World, PayPalObjects CDN, official email communication domains, PayPal Point of Sale (zettle.com & full izettle.com incl. oauth.izettle.com), Hyperwallet, and active Braintree APIs & Zendesk (paypal.onelink.me is Poshmark and excluded; non-UK EU country domains excluded)
 
-DOMAIN,cdn.izettle.com
+DOMAIN,braintree.zendesk.com
+DOMAIN,braintreepayments.zendesk.com
 DOMAIN-SUFFIX,paypal.com
 DOMAIN-SUFFIX,paypalobjects.com
 DOMAIN-SUFFIX,paypal.me
 DOMAIN-SUFFIX,paypalworld.com
 DOMAIN-SUFFIX,paypal-status.com
+DOMAIN-SUFFIX,paypal-communication.com
+DOMAIN-SUFFIX,paypal-communications.com
 DOMAIN-SUFFIX,paypal.co.uk
 DOMAIN-SUFFIX,braintree-api.com
 DOMAIN-SUFFIX,braintreegateway.com
 DOMAIN-SUFFIX,braintreepayments.com
 DOMAIN-SUFFIX,zettle.com
+DOMAIN-SUFFIX,izettle.com
 DOMAIN-SUFFIX,hyperwallet.com

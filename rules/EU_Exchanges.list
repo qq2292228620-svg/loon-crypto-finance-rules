@@ -1,27 +1,44 @@
 # EU MiCA Exchanges Rules (欧盟自选)
 # Recommended Loon Policy Group: 欧盟自选
-# Total Rules: 15
+# Total Rules: 31
 # Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
 # Layer Order: DOMAIN -> DOMAIN-SUFFIX -> IP-CIDR -> IP-CIDR6
 
-# === DOMAIN (2) ===
+# === DOMAIN (9) ===
+# Bybit
+DOMAIN,api.bybit.biz
+DOMAIN,bybit-eu.onelink.me
+DOMAIN,bybit.ada.support
+DOMAIN,bybit.onelink.me
+DOMAIN,bybit.zendesk.com
 # OKX
+DOMAIN,oklink.gitbook.io
+DOMAIN,okx.onelink.me
 DOMAIN,static.coinall.ltd
 DOMAIN,static.jingyunyilian.com
 
-# === DOMAIN-SUFFIX (13) ===
+# === DOMAIN-SUFFIX (22) ===
 # Bybit
 DOMAIN-SUFFIX,byapis.com
 DOMAIN-SUFFIX,bybit-global.com
+DOMAIN-SUFFIX,bybit.cloud
 DOMAIN-SUFFIX,bybit.com
 DOMAIN-SUFFIX,bybit.eu
+DOMAIN-SUFFIX,bybit.nl
+DOMAIN-SUFFIX,bybit.org
 DOMAIN-SUFFIX,bybitcard.com
 DOMAIN-SUFFIX,bybitglobal.com
 DOMAIN-SUFFIX,bycbe.com
 DOMAIN-SUFFIX,bycsi.com
 DOMAIN-SUFFIX,bytick.com
 # OKX
+DOMAIN-SUFFIX,oklink.com
 DOMAIN-SUFFIX,okx-dns.com
 DOMAIN-SUFFIX,okx-dns1.com
 DOMAIN-SUFFIX,okx-dns2.com
+DOMAIN-SUFFIX,okx.ac
+DOMAIN-SUFFIX,okx.cab
 DOMAIN-SUFFIX,okx.com
+DOMAIN-SUFFIX,okx.pro
+DOMAIN-SUFFIX,okx.reise
+DOMAIN-SUFFIX,xlayer.tech

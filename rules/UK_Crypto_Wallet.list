@@ -1,34 +1,40 @@
 # UK Crypto, Wallet & PayPal Rules (英国自选)
 # Recommended Loon Policy Group: 英国自选
-# Total Rules: 49
+# Total Rules: 77
 # Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
 # Layer Order: DOMAIN -> DOMAIN-SUFFIX -> IP-CIDR -> IP-CIDR6
 
-# === DOMAIN (20) ===
+# === DOMAIN (25) ===
 # Bitget Wallet (BitKeep)
-DOMAIN,api-web.bitkeep.app
-DOMAIN,api-web.bitkeep.asia
-DOMAIN,api-web.bitkeep.biz
-DOMAIN,api-web.bitkeep.fun
-DOMAIN,api-web.bitkeep.life
-DOMAIN,api-web.bitkeep.top
-DOMAIN,api.bitkeep.vip
+DOMAIN,api-web.chainnear.com
+DOMAIN,api-web.wwmxd.info
+DOMAIN,api-web.wwmxd.site
 DOMAIN,bitgetwallet.onelink.me
-DOMAIN,bitkeep.page
-DOMAIN,cdn.bitkeep.vip
-DOMAIN,cdn.jjdsn.biz
-DOMAIN,cdn.jjdsn.site
-DOMAIN,cdn.jjdsn.tech
-DOMAIN,cdn.jjdsn.xyz
-DOMAIN,fp-constantid.bitkeep.vip
-DOMAIN,newshare.bwb.global
-DOMAIN,share.bitkeep.shop
-DOMAIN,share.bwb.global
-DOMAIN,static-web.jjdsn.vip
+DOMAIN,bitgetwallet.zendesk.com
+DOMAIN,bitkeep.gitbook.io
+DOMAIN,bitkeep.onelink.me
+# Krak & Kraken
+DOMAIN,628302a47eb2e700f58cdf5e.config.smooch.io
+DOMAIN,a6636gw1tl.execute-api.eu-west-1.amazonaws.com
+DOMAIN,d1485turnoiw4i.cloudfront.net
+DOMAIN,e919c99710948418a86ab6298cbae3dc.r2.cloudflarestorage.com
+DOMAIN,kraken-alternate.app.link
+DOMAIN,kraken-pro-c1356.appspot.com
+DOMAIN,kraken-pro-c1356.firebaseapp.com
+DOMAIN,kraken.app.link
+DOMAIN,kraken.onelink.me
+DOMAIN,kraken.zendesk.com
+DOMAIN,kraken1573777824.zendesk.com
+DOMAIN,krakenpro-alternate.app.link
+DOMAIN,krakenpro.app.link
+DOMAIN,krakenpro.onelink.me
+DOMAIN,kwallet.onelink.me
+DOMAIN,payward.zendesk.com
 # PayPal (UK & Core)
-DOMAIN,cdn.izettle.com
+DOMAIN,braintree.zendesk.com
+DOMAIN,braintreepayments.zendesk.com
 
-# === DOMAIN-SUFFIX (29) ===
+# === DOMAIN-SUFFIX (52) ===
 # Bitget Wallet (BitKeep)
 DOMAIN-SUFFIX,bgbstatic.com
 DOMAIN-SUFFIX,bgstatic.com
@@ -37,10 +43,29 @@ DOMAIN-SUFFIX,bgw.live
 DOMAIN-SUFFIX,bgwapi.io
 DOMAIN-SUFFIX,bitgetimg.com
 DOMAIN-SUFFIX,bitgetwallet.io
+DOMAIN-SUFFIX,bitkeep.app
+DOMAIN-SUFFIX,bitkeep.asia
+DOMAIN-SUFFIX,bitkeep.biz
 DOMAIN-SUFFIX,bitkeep.com
+DOMAIN-SUFFIX,bitkeep.fun
 DOMAIN-SUFFIX,bitkeep.io
+DOMAIN-SUFFIX,bitkeep.life
+DOMAIN-SUFFIX,bitkeep.org
+DOMAIN-SUFFIX,bitkeep.page
+DOMAIN-SUFFIX,bitkeep.shop
+DOMAIN-SUFFIX,bitkeep.top
+DOMAIN-SUFFIX,bitkeep.vip
 DOMAIN-SUFFIX,bknode.vip
+DOMAIN-SUFFIX,bwb.global
+DOMAIN-SUFFIX,bwb.site
+DOMAIN-SUFFIX,gasutopia.com
+DOMAIN-SUFFIX,jjdsn.biz
+DOMAIN-SUFFIX,jjdsn.site
+DOMAIN-SUFFIX,jjdsn.tech
+DOMAIN-SUFFIX,jjdsn.vip
+DOMAIN-SUFFIX,jjdsn.xyz
 DOMAIN-SUFFIX,portal-web3.bitget.com
+DOMAIN-SUFFIX,wallet.bitget.com
 DOMAIN-SUFFIX,web3.bitget.com
 # Krak & Kraken
 DOMAIN-SUFFIX,cfbenchmarks.com
@@ -48,12 +73,16 @@ DOMAIN-SUFFIX,krak.app
 DOMAIN-SUFFIX,krak.io
 DOMAIN-SUFFIX,krak.money
 DOMAIN-SUFFIX,kraken.com
+DOMAIN-SUFFIX,kraken.onl
 DOMAIN-SUFFIX,payward.com
 # PayPal (UK & Core)
 DOMAIN-SUFFIX,braintree-api.com
 DOMAIN-SUFFIX,braintreegateway.com
 DOMAIN-SUFFIX,braintreepayments.com
 DOMAIN-SUFFIX,hyperwallet.com
+DOMAIN-SUFFIX,izettle.com
+DOMAIN-SUFFIX,paypal-communication.com
+DOMAIN-SUFFIX,paypal-communications.com
 DOMAIN-SUFFIX,paypal-status.com
 DOMAIN-SUFFIX,paypal.co.uk
 DOMAIN-SUFFIX,paypal.com

@@ -9,9 +9,9 @@
 
 > **更新延迟与镜像选型提醒**：
 > - **首选 GitHub Raw**（`max-age=300`，仅 5 分钟缓存；自动追踪 `main` 最新更新，需在 Loon 中让 `raw.githubusercontent.com` 走代理更新）。
-> - 若国内直连 GitHub 超时，请使用下方 **jsDelivr 不可变版本镜像（`@v2.0.0`，`immutable` 永久一致，无边缘脏缓存漂移）**；请避免直接使用 `fastly.jsdelivr.net/...@main/...`，因其边缘缓存长达 12 小时且客户端缓存头最高 7 天（`max-age=604800`）。
+> - 若国内直连 GitHub 超时，请使用下方 **jsDelivr 不可变版本镜像（`@v2.1.0`，`immutable` 永久一致，无边缘脏缓存漂移）**；请避免直接使用 `fastly.jsdelivr.net/...@main/...`，因其边缘缓存长达 12 小时且客户端缓存头最高 7 天（`max-age=604800`）。
 
-### 1. 英国自选策略组（49 条）
+### 1. 英国自选策略组（77 条）
 覆盖：**Kraken**、**Krak**、**Bitget Wallet (BitKeep)**、**PayPal（UK 与核心）**
 
 - **GitHub Raw（首选，自动追踪最新，5 分钟缓存）**：
@@ -20,10 +20,10 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 ```
 - **jsDelivr（国内不可变版本镜像，推荐防脏缓存）**：
 ```text
-https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.0.0/rules/UK_Crypto_Wallet.list
+https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.1.0/rules/UK_Crypto_Wallet.list
 ```
 
-### 2. 欧盟自选策略组（15 条）
+### 2. 欧盟自选策略组（31 条）
 覆盖：**OKX**、**Bybit**
 
 - **GitHub Raw（首选，自动追踪最新，5 分钟缓存）**：
@@ -32,10 +32,10 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 ```
 - **jsDelivr（国内不可变版本镜像，推荐防脏缓存）**：
 ```text
-https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.0.0/rules/EU_Exchanges.list
+https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.1.0/rules/EU_Exchanges.list
 ```
 
-### 3. 小众策略组（9 条）
+### 3. 小众策略组（16 条）
 覆盖：**Maya（菲律宾银行 / PayMaya）**、**Ethena Pay（含 App 生产网关 `ethenapay-api.co`）**
 
 - **GitHub Raw（首选，自动追踪最新，5 分钟缓存）**：
@@ -44,7 +44,7 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 ```
 - **jsDelivr（国内不可变版本镜像，推荐防脏缓存）**：
 ```text
-https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.0.0/rules/Niche_Finance.list
+https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.1.0/rules/Niche_Finance.list
 ```
 
 ---
@@ -53,7 +53,7 @@ https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.0.0
 
 ### 方式一：Loon App 界面添加（推荐）
 1. 打开 Loon -> **配置** -> **订阅规则**（旧版称「远程规则」）-> 点击右上角 `+`。
-2. 粘贴上方三个 URL，**策略** 分别选择你本地已存在的 `英国自选`、`欧盟自选` 和 `小众` 策略组（导入后可对照上方条数 `49 / 15 / 9` 核验是否同步到最新版）。
+2. 粘贴上方三个 URL，**策略** 分别选择你本地已存在的 `英国自选`、`欧盟自选` 和 `小众` 策略组（导入后可对照上方条数 `77 / 31 / 16` 核验是否同步到最新版）。
 3. **规则优先级排查（必看）**：
    - Loon 官方规则匹配优先级为：**本地 `[Rule]` > 插件 `[Plugin]` 内规则 > 订阅规则 `[Remote Rule]` > `FINAL`**（目标为域名时先走域名规则，未命中才解析 IP 规则）。
    - 请将这三条拖动到**订阅规则列表最顶部**（位于所有第三方大规则集，如 `Global`、`Proxy`、机场自带规则之上）。
@@ -73,7 +73,7 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 
 ## 单服务独立规则（便于日后拆组）
 
-每条均为纯 URL 独立成行，手机端可直接整行复制粘贴进 Loon（如需国内不可变镜像，将前缀 `https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/` 替换为 `https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.0.0/`）：
+每条均为纯 URL 独立成行，手机端可直接整行复制粘贴进 Loon（如需国内不可变镜像，将前缀 `https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/` 替换为 `https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.1.0/`）：
 
 **Bitget Wallet（英国自选）**
 ```text
@@ -125,13 +125,13 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 
 ## 各服务覆盖边界与共享风控说明
 
-1. **Bitget Wallet**：涵盖 `web3.bitget.com`、`portal-web3.bitget.com`、`bitgetwallet.io`、`bgw.global`、`bgw.live`、WaaS/TON 桥接核心域 `bgwapi.io`、公共静态 CDN（`bgbstatic.com`、`bitgetimg.com`、`bgstatic.com`）、活跃主域（`bitkeep.com`、`bitkeep.io`、`bknode.vip`）以及精确单主机接口/CDN/深链（`api-web.bitkeep.*`、`api/cdn/fp-constantid.bitkeep.vip`、`cdn.jjdsn.{biz,site,tech,xyz}`、`static-web.jjdsn.vip`、`newshare/share.bwb.global`、`share.bitkeep.shop`、`bitkeep.page`、`bitgetwallet.onelink.me`）；**不接管 Bitget CEX 主站 `bitget.com` 交易接口**（注：公共静态 CDN 与 CEX 共用图片资源；BWB 已于 2024-12 合并至 BGB）。
-2. **Krak & Kraken**：覆盖 `krak.app`/`krak.io`/`krak.money`、`kraken.com`、`payward.com`、`cfbenchmarks.com`（已剔除禁止英国用户的 `xstocks.fi`/`xstocks.com`）。
-3. **PayPal**：聚焦英国主体与核心域（`paypal.com`、`paypalobjects.com`、`paypal.me`、`paypalworld.com`、`paypal-status.com`、`paypal.co.uk`、`zettle.com` + `cdn.izettle.com`、`hyperwallet.com` 与 3 条现役 Braintree 核心域）；已剥离美区 `venmo.com`、中国区 `paypal.*.cn` 及 17 个非英国欧洲国别域。若非目标区独立站经 Braintree 刷卡遇到 3DS 拒付，可自行删去 3 条 Braintree 规则。
-4. **OKX**：包含 `okx.com`（覆盖马耳他 MiCA 入口 `my.okx.com` / `eea.okx.com`）、欧盟页加载多语言包必需域 `static.coinall.ltd`、静态灾备域 `static.jingyunyilian.com` 及 `okx-dns*.com`；已剔除无解析死域 `okex.com`、非欧盟受限国镜像及第三方 `okx.eu`。
-5. **Bybit**：包含 `bybit.com`、`bybit.eu`、`bybit-global.com`、`bybitglobal.com`、`bybitcard.com`、`byapis.com`、`bycsi.com`、`bytick.com`、`bycbe.com`；已剔除 2025-09-30 关停的 `bybit.nl`、自签名测试证书域 `bybit.biz` 及非欧盟泛解析跳转域 `bybit.org`。
-6. **Maya & Ethena Pay**：`Maya.list` 包含 `maya.ph`、`mayabank.ph`、`paymaya.com`（遗留深度链接/OAuth/Sandbox 兼容，已排除停放页 `paymaya.ph`）与 AppsFlyer 深链 `maya.onelink.me`/`paymaya.onelink.me`；`EthenaPay.list` 包含移动生产 API 网关 `ethenapay-api.co`、`ethena.fi`（覆盖 `pay.ethena.fi` 与 `api.ethena.fi`）、`ethena-pay.ghost.io` 与 `ethenapay.onelink.me`。
-7. **共享型第三方风控 / KYC / 法币通道**：Kraken 登录设备指纹（`api.sardine.ai`、`nsureapi.com`）、Ethena Pay 登录/发卡/KYC/法币（`privy.io`、`sumsub.com`、`rain.xyz`、`moonpay.com`）属于多平台共用基础设施，未硬绑定到单一策略组以防跨组互掐；首次登录、开卡或提交 KYC 时，建议临时切单节点/全局同出口完成后再切回分流模式。
+1. **Bitget Wallet**：采用业务子树隔离（`web3/portal-web3/wallet.bitget.com`，**不接管 Bitget CEX 主站 `bitget.com`**），完整覆盖品牌独占的 BitKeep / BWB（含 AASA 验签的 `bwb.site`）/ BGW（含 `bgwapi.io`）/ JJDSN 静态域（防止 `node.bitkeep.vip`、`static.bitkeep.vip`、`api-web.bwb.global` 等隐藏子域漏流），以及精确独占的 `bitgetwallet.zendesk.com`、`bitgetwallet/bitkeep.onelink.me`、`bitkeep.gitbook.io` 与灾备 API 网关（`api-web.{chainnear.com,wwmxd.info,wwmxd.site}`）。
+2. **Krak & Kraken**：覆盖 `krak.app`/`krak.io`/`krak.money`、`kraken.com`、`kraken.onl`、`payward.com`、`cfbenchmarks.com`，以及经实测/AASA 验签的 Kraken 独占客服与深链/云端节点（`kraken.zendesk.com`、`kraken1573777824.zendesk.com`、`payward.zendesk.com`、`628302a47eb2e700f58cdf5e.config.smooch.io`、`kraken/krakenpro/kwallet.onelink.me`、`kraken/krakenpro*.app.link`、以及真机冷启动捕获的 AWS `eu-west-1` 静态资源桶 `d1485turnoiw4i.cloudfront.net`）；已排除禁英国的 `xstocks.*` 与无关图片工具 `kraken.statuspage.io`。
+3. **PayPal**：聚焦英国主体与核心域（`paypal.com`、`paypalobjects.com`、`paypal.me`、`paypalworld.com`、`paypal-status.com`、`paypal-communication(s).com`、`paypal.co.uk`、`zettle.com` & 完整 `izettle.com` [覆盖 `oauth.izettle.com`]、`hyperwallet.com` 与 3 条现役 Braintree 核心域 + 2 条 Braintree Zendesk）；已剥离美区 `venmo.com`、中国区 `paypal.*.cn`、17 个非英国欧洲国别域及实为 Poshmark 电商的 `paypal.onelink.me`。
+4. **OKX**：包含 `okx.com`（覆盖马耳他 MiCA 入口 `my.okx.com` / `eea.okx.com`）、`oklink.com`（App 链上详情）、`xlayer.tech`（X Layer 主网 RPC）、AASA 验签深链 `okx.onelink.me`、`oklink.gitbook.io`、多语言/灾备静态域 `static.coinall.ltd` / `static.jingyunyilian.com`、现役官网备用镜像及 `okx-dns*.com`；已剔除无解析死域 `okex.com` 及第三方 `okx.eu`。
+5. **Bybit**：包含 `bybit.com`、`bybit.eu`、`bybit.nl`（旧域 301 跳转 `bybit.eu` 防首跳裂脑）、`bybit.org`/`bybit.cloud`（实测 V5 API 200）、`bybit-global.com`、`bybitglobal.com`、`bybitcard.com`、`byapis.com`、`bycsi.com`、`bytick.com`、`bycbe.com`，以及精确单主机 `api.bybit.biz`（避开坏证书裸根）、客服 SDK（`bybit.ada.support`、`bybit.zendesk.com`）与 AASA 验签全球/欧盟深链（`bybit.onelink.me`、`bybit-eu.onelink.me`）。
+6. **Maya & Ethena Pay**：`Maya.list` 包含 `maya.ph`、`mayabank.ph`、`paymaya.com`（已排除停放页 `paymaya.ph`）、AASA 验签深链 `paymaya.onelink.me`/`paymaya.app.link`（已排除无关 `maya.app.link`）以及完整 Salesforce Service Cloud App 内客服租户 `onevoyager.*`（5 域）；`EthenaPay.list` 包含移动生产 API 网关 `ethenapay-api.co`、`ethena.fi`、独占客服租户 `ethenapay.zendesk.com`、`ethena-pay/ethena.ghost.io` 与 AASA 验签深链 `ethenapay.onelink.me`。
+7. **严禁锁死至单组的跨平台共享基础设施**：以下域名被英/欧/小众三组内多个 App 共同调用，绝不可硬绑定到单一策略组以免跨组互掐——客服底座（`static/ekr.zdassets.com`、`api/cdn/media.smooch.io`）、风控/KYC/3DS/法币（`*.nsureapi.com`、`*.sardine.ai`、`*.withpersona.com`、`*.plaid.com`、`*.sumsub.com`、`privy.io`、`rain.xyz`、`moonpay.com`、`cardinalcommerce.com`）、共享 SDK CDN（`d2r1yp2w7bby2u.cloudfront.net` [CleverTap]、`dka575ofm4ao0.cloudfront.net` [Statuspage]）；首次登录、开卡或提交 KYC 时，建议临时切单节点/全局同出口完成后再切回分流模式。
 
 ---
 

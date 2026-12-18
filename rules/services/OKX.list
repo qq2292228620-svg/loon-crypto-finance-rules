@@ -1,10 +1,18 @@
 # Name: OKX
 # Target Policy Group: 欧盟自选
-# Scope: OKX main & Malta MFSA MiCA EEA portals (okx.com / my.okx.com / eea.okx.com), multilanguage/backup static CDNs (static.coinall.ltd / static.jingyunyilian.com), and OKX App DNS domains (non-EU regional mirrors and third-party okx.eu excluded)
+# Scope: OKX main & Malta MFSA MiCA EEA portals (okx.com / my.okx.com / eea.okx.com), OKLink explorer, X Layer L2 RPC (xlayer.tech), AASA-verified deep link (okx.onelink.me), multilanguage/backup static CDNs, active fallback mirrors, and OKX App DNS domains (third-party okx.eu and dead okex.com excluded)
 
+DOMAIN,oklink.gitbook.io
+DOMAIN,okx.onelink.me
 DOMAIN,static.coinall.ltd
 DOMAIN,static.jingyunyilian.com
 DOMAIN-SUFFIX,okx.com
+DOMAIN-SUFFIX,oklink.com
+DOMAIN-SUFFIX,xlayer.tech
+DOMAIN-SUFFIX,okx.ac
+DOMAIN-SUFFIX,okx.cab
+DOMAIN-SUFFIX,okx.pro
+DOMAIN-SUFFIX,okx.reise
 DOMAIN-SUFFIX,okx-dns.com
 DOMAIN-SUFFIX,okx-dns1.com
 DOMAIN-SUFFIX,okx-dns2.com
