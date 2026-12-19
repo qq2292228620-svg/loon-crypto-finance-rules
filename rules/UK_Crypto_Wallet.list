@@ -1,47 +1,68 @@
 # UK Crypto, Wallet & PayPal Rules (英国自选)
 # Recommended Loon Policy Group: 英国自选
-# Total Rules: 77
+# Total Rules: 115
 # Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
 # Layer Order: DOMAIN -> DOMAIN-SUFFIX -> IP-CIDR -> IP-CIDR6
 
-# === DOMAIN (25) ===
+# === DOMAIN (45) ===
 # Bitget Wallet (BitKeep)
-DOMAIN,api-web.chainnear.com
+DOMAIN,account.morph.network
+DOMAIN,ant.drexaphongil.io
+DOMAIN,ant.klorvenathix.pro
+DOMAIN,api-app-grpc.wwmxd.vip
+DOMAIN,api-web.morph.network
 DOMAIN,api-web.wwmxd.info
 DOMAIN,api-web.wwmxd.site
 DOMAIN,bitgetwallet.onelink.me
 DOMAIN,bitgetwallet.zendesk.com
+DOMAIN,bitkeep-29c02.firebaseio.com
 DOMAIN,bitkeep.gitbook.io
 DOMAIN,bitkeep.onelink.me
+DOMAIN,fp-constantid.morph.network
+DOMAIN,img.bgstatic.com
+DOMAIN,pay-api.morph.network
+DOMAIN,pay-openapi.morph.network
+DOMAIN,pay.morph.network
+DOMAIN,rpc-bgw.morph.network
+DOMAIN,tiger.zephrondaquil.co
+DOMAIN,wallet-activity.bitget.com
 # Krak & Kraken
 DOMAIN,628302a47eb2e700f58cdf5e.config.smooch.io
 DOMAIN,a6636gw1tl.execute-api.eu-west-1.amazonaws.com
 DOMAIN,d1485turnoiw4i.cloudfront.net
 DOMAIN,e919c99710948418a86ab6298cbae3dc.r2.cloudflarestorage.com
+DOMAIN,k.k.xyz
+DOMAIN,k.xyz
+DOMAIN,krak.gonexuslite.com
 DOMAIN,kraken-alternate.app.link
 DOMAIN,kraken-pro-c1356.appspot.com
 DOMAIN,kraken-pro-c1356.firebaseapp.com
 DOMAIN,kraken.app.link
 DOMAIN,kraken.onelink.me
+DOMAIN,kraken.pxf.io
 DOMAIN,kraken.zendesk.com
 DOMAIN,kraken1573777824.zendesk.com
 DOMAIN,krakenpro-alternate.app.link
 DOMAIN,krakenpro.app.link
 DOMAIN,krakenpro.onelink.me
 DOMAIN,kwallet.onelink.me
+DOMAIN,p.k.xyz
 DOMAIN,payward.zendesk.com
+DOMAIN,w.k.xyz
 # PayPal (UK & Core)
 DOMAIN,braintree.zendesk.com
 DOMAIN,braintreepayments.zendesk.com
+DOMAIN,py.pl
 
-# === DOMAIN-SUFFIX (52) ===
+# === DOMAIN-SUFFIX (70) ===
 # Bitget Wallet (BitKeep)
-DOMAIN-SUFFIX,bgbstatic.com
-DOMAIN-SUFFIX,bgstatic.com
 DOMAIN-SUFFIX,bgw.global
 DOMAIN-SUFFIX,bgw.live
+DOMAIN-SUFFIX,bgw.plus
+DOMAIN-SUFFIX,bgw.world
+DOMAIN-SUFFIX,bgw.wtf
 DOMAIN-SUFFIX,bgwapi.io
-DOMAIN-SUFFIX,bitgetimg.com
+DOMAIN-SUFFIX,bitapi.vip
 DOMAIN-SUFFIX,bitgetwallet.io
 DOMAIN-SUFFIX,bitkeep.app
 DOMAIN-SUFFIX,bitkeep.asia
@@ -55,18 +76,35 @@ DOMAIN-SUFFIX,bitkeep.page
 DOMAIN-SUFFIX,bitkeep.shop
 DOMAIN-SUFFIX,bitkeep.top
 DOMAIN-SUFFIX,bitkeep.vip
+DOMAIN-SUFFIX,bkapp.vip
+DOMAIN-SUFFIX,bkcode.vip
 DOMAIN-SUFFIX,bknode.vip
+DOMAIN-SUFFIX,brindovaxel.online
 DOMAIN-SUFFIX,bwb.global
+DOMAIN-SUFFIX,bwb.live
+DOMAIN-SUFFIX,bwb.online
 DOMAIN-SUFFIX,bwb.site
+DOMAIN-SUFFIX,chainnear.com
+DOMAIN-SUFFIX,fluvenkarthon.info
 DOMAIN-SUFFIX,gasutopia.com
 DOMAIN-SUFFIX,jjdsn.biz
 DOMAIN-SUFFIX,jjdsn.site
 DOMAIN-SUFFIX,jjdsn.tech
 DOMAIN-SUFFIX,jjdsn.vip
 DOMAIN-SUFFIX,jjdsn.xyz
+DOMAIN-SUFFIX,keepshare.info
+DOMAIN-SUFFIX,ljhsnzpc.com
+DOMAIN-SUFFIX,noxiaohao.com
 DOMAIN-SUFFIX,portal-web3.bitget.com
+DOMAIN-SUFFIX,quorbentaxil.cc
+DOMAIN-SUFFIX,vrenthaliox.site
 DOMAIN-SUFFIX,wallet.bitget.com
+DOMAIN-SUFFIX,web3.bitget.cloud
 DOMAIN-SUFFIX,web3.bitget.com
+DOMAIN-SUFFIX,web3.bitget.ng
+DOMAIN-SUFFIX,web3.bitget.site
+DOMAIN-SUFFIX,web3.bitgetpro.site
+DOMAIN-SUFFIX,zaltrimondex.xyz
 # Krak & Kraken
 DOMAIN-SUFFIX,cfbenchmarks.com
 DOMAIN-SUFFIX,krak.app

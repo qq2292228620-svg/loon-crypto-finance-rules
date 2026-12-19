@@ -36,6 +36,9 @@ class TestDomainAndRuleValidation(unittest.TestCase):
             "smooch.io",
             "salesforce-scrt.com",
             "statuspage.io",
+            "sjv.io",
+            "firebaseio.com",
+            "gonexuslite.com",
         ):
             with self.subTest(suffix=suffix):
                 with self.assertRaises(ValueError):

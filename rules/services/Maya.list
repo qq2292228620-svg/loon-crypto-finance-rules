@@ -1,12 +1,13 @@
 # Name: Maya (Philippines Digital Bank / formerly PayMaya)
 # Target Policy Group: 小众
-# Scope: Maya App/Web/Gateway (maya.ph), Maya Bank (mayabank.ph), PayMaya legacy compatibility, AASA-verified deep links (paymaya.onelink.me / paymaya.app.link), and exclusive Salesforce Service Cloud In-App Support tenant (onevoyager.*; maya.app.link is unrelated maya.live and excluded)
+# Scope: Maya App/Web/Gateway (maya.ph), Maya Bank (mayabank.ph), PayMaya legacy compatibility, AASA/Branch verified deep links (paymaya.onelink.me / paymaya.app.link / paymaya-alternate.app.link), and exclusive Salesforce Service Cloud In-App Support tenant (onevoyager.*; maya.app.link is unrelated maya.live and excluded)
 
 DOMAIN,onevoyager--c.ap5.visual.force.com
 DOMAIN,onevoyager.file.force.com
 DOMAIN,onevoyager.my.salesforce-scrt.com
 DOMAIN,onevoyager.my.salesforce.com
 DOMAIN,onevoyager.my.site.com
+DOMAIN,paymaya-alternate.app.link
 DOMAIN,paymaya.app.link
 DOMAIN,paymaya.onelink.me
 DOMAIN-SUFFIX,maya.ph

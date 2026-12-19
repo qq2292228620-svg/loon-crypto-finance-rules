@@ -1,12 +1,14 @@
 # Name: Bybit
 # Target Policy Group: 欧盟自选
-# Scope: Bybit global & Austria FMA MiCA EU exchange (bybit.eu; bybit.nl kept for 301 migration), Bybit Card, active V5 API/CDN suffixes, Ada AI support SDK, Zendesk tenant, and AASA-verified Global & EU deep links (bad-cert bare bybit.biz narrowed to api.bybit.biz)
+# Scope: Bybit global & Austria FMA MiCA EU exchange (bybit.eu; bybit.nl kept for 301 migration), Bybit Card, EU APK SSL-pinned API clusters (byabcde.com / bybdc6.com / byd3c3.com / bybits.io), OV-verified EU/global telemetry collectors (WECHAIN FINTECH PTE LTD), active V5 API/CDN suffixes, Ada AI support SDK, Zendesk tenant, and AASA-verified Global & EU deep links (USA abfinance/byoresvc and internal bitsvc.io excluded)
 
 DOMAIN,api.bybit.biz
 DOMAIN,bybit-eu.onelink.me
 DOMAIN,bybit.ada.support
 DOMAIN,bybit.onelink.me
 DOMAIN,bybit.zendesk.com
+DOMAIN,monitor-frontend-collector.a.bybit-aws.com
+DOMAIN,static.bymj.io
 DOMAIN-SUFFIX,bybit.com
 DOMAIN-SUFFIX,bybit.eu
 DOMAIN-SUFFIX,bybit.nl
@@ -15,7 +17,13 @@ DOMAIN-SUFFIX,bybit.cloud
 DOMAIN-SUFFIX,bybit-global.com
 DOMAIN-SUFFIX,bybitglobal.com
 DOMAIN-SUFFIX,bybitcard.com
+DOMAIN-SUFFIX,byabcde.com
 DOMAIN-SUFFIX,byapis.com
-DOMAIN-SUFFIX,bycsi.com
-DOMAIN-SUFFIX,bytick.com
+DOMAIN-SUFFIX,bybdc6.com
+DOMAIN-SUFFIX,bybits.io
 DOMAIN-SUFFIX,bycbe.com
+DOMAIN-SUFFIX,bycsi.com
+DOMAIN-SUFFIX,byd3c3.com
+DOMAIN-SUFFIX,bytick.com
+DOMAIN-SUFFIX,ffbbbdc6d3c353211fe2ba39c9f744cd.com
+DOMAIN-SUFFIX,ffe390afd658c19dcbf707e0597b846d.de

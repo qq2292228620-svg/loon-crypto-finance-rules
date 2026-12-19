@@ -1,11 +1,16 @@
 # Name: OKX
 # Target Policy Group: 欧盟自选
-# Scope: OKX main & Malta MFSA MiCA EEA portals (okx.com / my.okx.com / eea.okx.com), OKLink explorer, X Layer L2 RPC (xlayer.tech), AASA-verified deep link (okx.onelink.me), multilanguage/backup static CDNs, active fallback mirrors, and OKX App DNS domains (third-party okx.eu and dead okex.com excluded)
+# Scope: OKX main & Malta MFSA MiCA EEA portals (okx.com / my.okx.com / eea.okx.com), HTTPDNS/DoH bootstrap (okx-httpdns.com / okx-doh.com / d1pplp9e0zqlzg.cloudfront.net), live HTTPDNS primary/fallback wallet APIs (wallet.okex.org / wallet.ouxyi.cash; beta/web3pre.okex.org dev hosts excluded), OKLink explorer, X Layer L2 RPC, AASA-verified deep links (okx.onelink.me / okg.sjv.io), static/WSS coinall hosts, and OKX App DNS domains (okx.ar, third-party okx.eu, okg.com internal IPs, and dead okex.com excluded)
 
+DOMAIN,d1pplp9e0zqlzg.cloudfront.net
+DOMAIN,okg.sjv.io
 DOMAIN,oklink.gitbook.io
 DOMAIN,okx.onelink.me
 DOMAIN,static.coinall.ltd
 DOMAIN,static.jingyunyilian.com
+DOMAIN,wallet.okex.org
+DOMAIN,wallet.ouxyi.cash
+DOMAIN,wsdexpri.coinall.ltd
 DOMAIN-SUFFIX,okx.com
 DOMAIN-SUFFIX,oklink.com
 DOMAIN-SUFFIX,xlayer.tech
@@ -16,3 +21,5 @@ DOMAIN-SUFFIX,okx.reise
 DOMAIN-SUFFIX,okx-dns.com
 DOMAIN-SUFFIX,okx-dns1.com
 DOMAIN-SUFFIX,okx-dns2.com
+DOMAIN-SUFFIX,okx-doh.com
+DOMAIN-SUFFIX,okx-httpdns.com

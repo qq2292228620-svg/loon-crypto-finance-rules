@@ -81,6 +81,9 @@ DISALLOWED_PUBLIC_SUFFIXES = frozenset(
         "salesforce-scrt.com",
         "my.site.com",
         "force.com",
+        "sjv.io",
+        "firebaseio.com",
+        "gonexuslite.com",
     }
 )
 
@@ -130,7 +133,15 @@ LIVE_PROBE_PREFIXES = (
     "www.",
     "",
     "api2.",
+    "api3.",
     "api-web.",
+    "api-app-slow.",
+    "conf.",
+    "ant.",
+    "log.",
+    "link.",
+    "web3.",
+    "sc-datasink.",
     "static.",
     "static-web.",
     "img.",
@@ -457,7 +468,7 @@ def doh_resolve_ips(hostname: str) -> tuple[str, list[str]]:
         data = None
         for _attempt in range(2):
             try:
-                with urllib.request.urlopen(req, timeout=8) as resp:
+                with urllib.request.urlopen(req, timeout=4) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                 break
             except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError):
@@ -512,17 +523,22 @@ def probe_entry_live(entry: RuleEntry) -> tuple[RuleEntry, str, str]:
 def run_live_audit(bundle_entries: dict[str, list[RuleEntry]]) -> int:
     all_entries = [e for entries in bundle_entries.values() for e in entries]
     failures: list[tuple[RuleEntry, str, str]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-        for entry, status, detail in pool.map(probe_entry_live, all_entries):
+    with concurrent.futures.ThreadPoolExecutor(max_workers=24) as pool:
+        futures = [pool.submit(probe_entry_live, e) for e in all_entries]
+        for fut in concurrent.futures.as_completed(futures):
+            entry, status, detail = fut.result()
             if status == "LIVE":
-                print(f"LIVE          {entry.raw:40s} -> {detail}")
+                print(f"LIVE          {entry.raw:44s} -> {detail}", flush=True)
             else:
-                print(f"{status:13s} {entry.raw:40s} ({entry.source}:{entry.lineno}) [{detail}]")
+                print(
+                    f"{status:13s} {entry.raw:44s} ({entry.source}:{entry.lineno}) [{detail}]",
+                    flush=True,
+                )
                 failures.append((entry, status, detail))
     if failures:
-        print(f"LIVE_AUDIT_FAILED ({len(failures)} non-live rules)", file=sys.stderr)
+        print(f"LIVE_AUDIT_FAILED ({len(failures)} non-live rules)", file=sys.stderr, flush=True)
         return 1
-    print(f"LIVE_AUDIT_PASSED ({len(all_entries)}/{len(all_entries)} live)")
+    print(f"LIVE_AUDIT_PASSED ({len(all_entries)}/{len(all_entries)} live)", flush=True)
     return 0
 
 

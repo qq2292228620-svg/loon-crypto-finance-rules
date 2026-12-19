@@ -1,25 +1,34 @@
 # EU MiCA Exchanges Rules (欧盟自选)
 # Recommended Loon Policy Group: 欧盟自选
-# Total Rules: 31
+# Total Rules: 46
 # Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
 # Layer Order: DOMAIN -> DOMAIN-SUFFIX -> IP-CIDR -> IP-CIDR6
 
-# === DOMAIN (9) ===
+# === DOMAIN (16) ===
 # Bybit
 DOMAIN,api.bybit.biz
 DOMAIN,bybit-eu.onelink.me
 DOMAIN,bybit.ada.support
 DOMAIN,bybit.onelink.me
 DOMAIN,bybit.zendesk.com
+DOMAIN,monitor-frontend-collector.a.bybit-aws.com
+DOMAIN,static.bymj.io
 # OKX
+DOMAIN,d1pplp9e0zqlzg.cloudfront.net
+DOMAIN,okg.sjv.io
 DOMAIN,oklink.gitbook.io
 DOMAIN,okx.onelink.me
 DOMAIN,static.coinall.ltd
 DOMAIN,static.jingyunyilian.com
+DOMAIN,wallet.okex.org
+DOMAIN,wallet.ouxyi.cash
+DOMAIN,wsdexpri.coinall.ltd
 
-# === DOMAIN-SUFFIX (22) ===
+# === DOMAIN-SUFFIX (30) ===
 # Bybit
+DOMAIN-SUFFIX,byabcde.com
 DOMAIN-SUFFIX,byapis.com
+DOMAIN-SUFFIX,bybdc6.com
 DOMAIN-SUFFIX,bybit-global.com
 DOMAIN-SUFFIX,bybit.cloud
 DOMAIN-SUFFIX,bybit.com
@@ -28,14 +37,20 @@ DOMAIN-SUFFIX,bybit.nl
 DOMAIN-SUFFIX,bybit.org
 DOMAIN-SUFFIX,bybitcard.com
 DOMAIN-SUFFIX,bybitglobal.com
+DOMAIN-SUFFIX,bybits.io
 DOMAIN-SUFFIX,bycbe.com
 DOMAIN-SUFFIX,bycsi.com
+DOMAIN-SUFFIX,byd3c3.com
 DOMAIN-SUFFIX,bytick.com
+DOMAIN-SUFFIX,ffbbbdc6d3c353211fe2ba39c9f744cd.com
+DOMAIN-SUFFIX,ffe390afd658c19dcbf707e0597b846d.de
 # OKX
 DOMAIN-SUFFIX,oklink.com
 DOMAIN-SUFFIX,okx-dns.com
 DOMAIN-SUFFIX,okx-dns1.com
 DOMAIN-SUFFIX,okx-dns2.com
+DOMAIN-SUFFIX,okx-doh.com
+DOMAIN-SUFFIX,okx-httpdns.com
 DOMAIN-SUFFIX,okx.ac
 DOMAIN-SUFFIX,okx.cab
 DOMAIN-SUFFIX,okx.com
