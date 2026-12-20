@@ -1,7 +1,7 @@
 # Loon Crypto & Finance Routing Rules
 
-专为 **Loon（3.x）** 设计的交易所、加密钱包、跨境支付及小众海外金融订阅规则集（Remote Rule `.list`），按 **英国自选 / 欧盟自选 / 小众** 三大策略组分流。
-全库规则均于 **2026-12-19** 经官方 CRX/APK 逆向解包、在线 `CONFIG_V2`/HTTPDNS 实弹解密、Cloudflare DoH、TLS 证书与 AASA 验签逐条核验，仅采用精确 `DOMAIN` / `DOMAIN-SUFFIX`，零 `DOMAIN-KEYWORD` 误杀、零停放/死壳/邮箱空域、零 `USER-AGENT` 失效规则。
+专为 **Loon（3.x）** 设计的交易所、加密钱包、跨境支付及海外数字银行订阅规则集（Remote Rule `.list`），按 **英国自选 / 欧盟自选 / 小众 / 新加坡自选** 四大策略组分流。
+全库规则均于 **2026-12-20** 经官方 CRX/APK 逆向解包、在线 `CONFIG_V2`/HTTPDNS 实弹解密、Cloudflare DoH、TLS 证书与 AASA 验签逐条核验，仅采用精确 `DOMAIN` / `DOMAIN-SUFFIX`，零 `DOMAIN-KEYWORD` 误杀、零停放/死壳/邮箱空域、零 `USER-AGENT` 失效规则。
 
 ---
 
@@ -9,7 +9,7 @@
 
 > **更新延迟与镜像选型提醒**：
 > - **首选 GitHub Raw**（`max-age=300`，仅 5 分钟缓存；自动追踪 `main` 最新更新，需在 Loon 中让 `raw.githubusercontent.com` 走代理更新）。
-> - 若国内直连 GitHub 超时，请使用下方 **jsDelivr 不可变版本镜像（`@v2.2.0`，`immutable` 永久一致，无边缘脏缓存漂移）**；请避免直接使用 `fastly.jsdelivr.net/...@main/...`，因其边缘缓存长达 12 小时且客户端缓存头最高 7 天（`max-age=604800`）。
+> - 若国内直连 GitHub 超时，请使用下方 **jsDelivr 不可变版本镜像（`@v2.3.0`，`immutable` 永久一致，无边缘脏缓存漂移）**；请避免直接使用 `fastly.jsdelivr.net/...@main/...`，因其边缘缓存长达 12 小时且客户端缓存头最高 7 天（`max-age=604800`）。
 
 ### 1. 英国自选策略组（115 条）
 覆盖：**Kraken**、**Krak**、**Bitget Wallet (BitKeep)**、**PayPal（UK 与核心）**
@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 ```
 - **jsDelivr（国内不可变版本镜像，推荐防脏缓存）**：
 ```text
-https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.2.0/rules/UK_Crypto_Wallet.list
+https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.3.0/rules/UK_Crypto_Wallet.list
 ```
 
 ### 2. 欧盟自选策略组（46 条）
@@ -32,7 +32,7 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 ```
 - **jsDelivr（国内不可变版本镜像，推荐防脏缓存）**：
 ```text
-https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.2.0/rules/EU_Exchanges.list
+https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.3.0/rules/EU_Exchanges.list
 ```
 
 ### 3. 小众策略组（17 条）
@@ -44,7 +44,19 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 ```
 - **jsDelivr（国内不可变版本镜像，推荐防脏缓存）**：
 ```text
-https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.2.0/rules/Niche_Finance.list
+https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.3.0/rules/Niche_Finance.list
+```
+
+### 4. 新加坡自选策略组（15 条）
+覆盖：**Starryblu（WoTransfer Pte. Ltd.，MAS MPI `PS20200501`）**
+
+- **GitHub Raw（首选，自动追踪最新，5 分钟缓存）**：
+```text
+https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/SG_Finance.list
+```
+- **jsDelivr（国内不可变版本镜像，推荐防脏缓存）**：
+```text
+https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.3.0/rules/SG_Finance.list
 ```
 
 ---
@@ -53,11 +65,11 @@ https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.2.0
 
 ### 方式一：Loon App 界面添加（推荐）
 1. 打开 Loon -> **配置** -> **订阅规则**（旧版称「远程规则」）-> 点击右上角 `+`。
-2. 粘贴上方三个 URL，**策略** 分别选择你本地已存在的 `英国自选`、`欧盟自选` 和 `小众` 策略组（导入后可对照上方条数 `115 / 46 / 17` 核验是否同步到最新版）。
+2. 粘贴上方四个 URL，**策略** 分别选择你本地已存在的 `英国自选`、`欧盟自选`、`小众` 和 `新加坡自选` 策略组（导入后可对照上方条数 `115 / 46 / 17 / 15` 核验是否同步到最新版）。
 3. **规则优先级排查（必看）**：
    - Loon 官方规则匹配优先级为：**本地 `[Rule]` > 插件 `[Plugin]` 内规则 > 订阅规则 `[Remote Rule]` > `FINAL`**（目标为域名时先走域名规则，未命中才解析 IP 规则）。
-   - 请将这三条拖动到**订阅规则列表最顶部**（位于所有第三方大规则集，如 `Global`、`Proxy`、机场自带规则之上）。
-   - 同时检查**本地 `[Rule]`** 以及**已启用的第三方插件**中是否包含 PayPal / OKX / Bybit / Kraken 规则，因为本地规则和插件规则都会无条件截胡订阅规则。
+   - 请将这四条拖动到**订阅规则列表最顶部**（位于所有第三方大规则集，如 `Global`、`Proxy`、机场自带规则之上）。
+   - 同时检查**本地 `[Rule]`** 以及**已启用的第三方插件**中是否包含 PayPal / OKX / Bybit / Kraken / Starryblu 规则，因为本地规则和插件规则都会无条件截胡订阅规则。
 
 ### 方式二：写入 `[Remote Rule]` 配置段
 > 遵循 Loon 官方紧凑逗号写法；请确保 `policy=` 后的策略组名称与你本地配置**逐字完全一致**。若策略组名或 `tag` 包含空格或逗号，必须使用英文双引号包裹（例如 `policy="🇬🇧 英国自选"`）。
@@ -67,13 +79,14 @@ https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.2.0
 https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/UK_Crypto_Wallet.list,policy=英国自选,tag=英国自选-Kraken与Bitget与PayPal,enabled=true
 https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/EU_Exchanges.list,policy=欧盟自选,tag=欧盟自选-OKX与Bybit,enabled=true
 https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/Niche_Finance.list,policy=小众,tag=小众-Maya与EthenaPay,enabled=true
+https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/SG_Finance.list,policy=新加坡自选,tag=新加坡自选-Starryblu,enabled=true
 ```
 
 ---
 
 ## 单服务独立规则（便于日后拆组）
 
-每条均为纯 URL 独立成行，手机端可直接整行复制粘贴进 Loon（如需国内不可变镜像，将前缀 `https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/` 替换为 `https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.2.0/`）：
+每条均为纯 URL 独立成行，手机端可直接整行复制粘贴进 Loon（如需国内不可变镜像，将前缀 `https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/` 替换为 `https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.3.0/`）：
 
 **Bitget Wallet（英国自选）**
 ```text
@@ -103,6 +116,10 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 ```text
 https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/services/EthenaPay.list
 ```
+**Starryblu（新加坡自选）**
+```text
+https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/services/Starryblu.list
+```
 
 ---
 
@@ -121,6 +138,10 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 - **Maya（菲律宾持牌数字银行）**：受菲律宾央行（BSP）严管，对**商业 VPN 与机房代理 IP（含普通菲律宾机房节点）极其敏感**，易触发人脸复核或 Restricted Mode；海外持漫游 SIM 时反而在直连/干净住宅网络下更稳定。
 - **实操建议**：仅当你拥有**干净的菲律宾静态住宅 IP** 时，适合二者共用「小众」策略组；若无菲家宽，建议按上方单服务 URL 拆组——`Maya.list` 走直连或菲住宅 IP，`EthenaPay.list` 单独分配新加坡 / 日本 / 香港 / 阿联酋等白名单低风险节点。
 
+### 4. 新加坡自选（Starryblu）
+- **监管与风控特征**：Starryblu（WoTransfer Pte. Ltd.，MAS MPI 牌照 `PS20200501`，Mastercard 借记卡，支持 Apple Pay / Google Pay / Alipay+ / TenPay Go）客户资金托管于新加坡 OCBC 银行，对商业机房 IP 与跨国高频跳节点非常敏感。
+- **实操建议**：固定使用低风险、稳定的新加坡单出口节点；首次开户、提交护照/人脸 KYC、申卡与绑定 Apple Pay / Google Pay 时建议临时切**全局同出口**（覆盖极验 `static.geetest.com` 与支付 token 验证），完成后切回分流模式。若同时使用 **Panda Remit（熊猫速汇）** 且汇款地区非新加坡，本规则已刻意避免写 `DOMAIN-SUFFIX,pandaremit.com` 以防误伤熊猫速汇多国路由。
+
 ---
 
 ## 各服务覆盖边界与共享风控说明
@@ -131,7 +152,8 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 4. **OKX**：包含 `okx.com`（覆盖马耳他 MiCA 入口 `my.okx.com` / `eea.okx.com`）、HTTPDNS/DoH 引导控制面（`okx-httpdns.com`、`okx-doh.com`、`d1pplp9e0zqlzg.cloudfront.net`）、实弹解密 HTTPDNS 下发的一/二顺位钱包 API（精确 `wallet.okex.org` / `wallet.ouxyi.cash`，严排 `beta/web3pre.okex.org` 测试域）、`oklink.com`、`xlayer.tech`（X Layer 主网 RPC）、AASA 验签深链（`okx.onelink.me`、`okg.sjv.io`）、`oklink.gitbook.io`、精确 `static/wsdexpri.coinall.ltd` & `static.jingyunyilian.com`、现役官网备用镜像及 `okx-dns*.com`；已排除阿根廷站 `okx.ar`、`okg.com` 内网域、死域 `okex.com` 及第三方 `okx.eu`。
 5. **Bybit**：包含 `bybit.com`、`bybit.eu`、`bybit.nl`（旧域 301 跳转 `bybit.eu` 防首跳裂脑）、`bybit.org`/`bybit.cloud`（实测 V5 API 200）、`bybit-global.com`、`bybitglobal.com`、`bybitcard.com`、330MB 欧盟官方 APK SSL Pinning 硬编码集群（`byabcde.com`、`bybdc6.com`、`byd3c3.com`、`bybits.io`）、OV 证书（`WECHAIN FINTECH PTE LTD`）实锤全球/欧盟监控采集域（`ffbbbdc6d3c353211fe2ba39c9f744cd.com`、`ffe390afd658c19dcbf707e0597b846d.de`、`monitor-frontend-collector.a.bybit-aws.com`）、`static.bymj.io`、`byapis.com`、`bycsi.com`、`bytick.com`、`bycbe.com`，精确 `api.bybit.biz`（避开坏证书裸根）、客服 SDK（`bybit.ada.support`、`bybit.zendesk.com`）与 AASA 验签全球/欧盟深链（`bybit.onelink.me`、`bybit-eu.onelink.me`）；严禁混入美区合规体 `abfinance.com`/`byoresvc.com` 与内网测试域 `bitsvc.io`。
 6. **Maya & Ethena Pay**：`Maya.list` 包含 `maya.ph`、`mayabank.ph`、`paymaya.com`（已排除停放页 `paymaya.ph`）、AASA/Branch 验签深链 `paymaya.onelink.me`/`paymaya.app.link`/`paymaya-alternate.app.link`（已排除无关 `maya.app.link`）以及完整 Salesforce Service Cloud App 内客服租户 `onevoyager.*`（5 域）；`EthenaPay.list` 包含移动生产 API 网关 `ethenapay-api.co`、`ethena.fi`、独占客服租户 `ethenapay.zendesk.com`、`ethena-pay/ethena.ghost.io` 与 AASA 验签深链 `ethenapay.onelink.me`。
-7. **严禁锁死至单组的跨平台共享基础设施**：以下域名被英/欧/小众三组内多个 App 或多钱包共同调用，绝不可硬绑定到单一策略组以免跨组互掐——多钱包支付网关与公链（`paydify.com`、通用公链后缀 `morph.network`/`morphl2.io`/`inkonchain.com`）、客服底座（`static/ekr.zdassets.com`、`api/cdn/media.smooch.io`）、风控/KYC/3DS/法币（`*.nsureapi.com`、`*.sardine.ai`、`*.withpersona.com`、`*.plaid.com`、`*.sumsub.com`、`privy.io`、`rain.xyz`、`moonpay.com`、`cardinalcommerce.com`）、共享 SDK CDN（`d2r1yp2w7bby2u.cloudfront.net` [CleverTap]、`dka575ofm4ao0.cloudfront.net` [Statuspage]）；首次登录、开卡或提交 KYC 时，建议临时切单节点/全局同出口完成后再切回分流模式。
+7. **Starryblu**：覆盖 `starryblu.com` 全系（`www`/`sg`/`p`/`blog`/`static`/`sg-ocbc`）、WebView 生产 AI 后端 `ai.openwork.chat`、官方 Android APK `2.5.7` 实锤调用的 KYC/活体接口（`sgp/eu/jpidentify.pandaremit.com`）、协议与静态主机（`p/static/item.pandaremit.com`、`h2static/static.wotransfer.com`）、专属加速桶 `starryblu-public.oss-accelerate.aliyuncs.com`、激活客服租户 `pandaremit.udesk.cn` 及 Firebase 项目 `starryblu-e2391`；已刻意排除宽泛的 `pandaremit.com`/`wotransfer.com`/`nextpls.com` 后缀、熊猫速汇区域汇款后端（`prod/eu/us/jp/kr.pandaremit.com`）、上海 QA/Dev 测试域、杭州共享裸桶、仿冒停放域（`starryblue.com`/`starryblu.ph`/`wotransfer.co`/`wotransfer.web.app`/`pandaremit.cn`/`next-pls.com`）以及跨平台 SDK（极验 `geetest.com`、Alipay+、WeChat Pay、Umeng、阿里云 HTTPDNS）。
+8. **严禁锁死至单组的跨平台共享基础设施**：以下域名被四组内多个 App 或多钱包共同调用，绝不可硬绑定到单一策略组以免跨组互掐——多钱包支付网关与公链（`paydify.com`、通用公链后缀 `morph.network`/`morphl2.io`/`inkonchain.com`）、客服底座（`static/ekr.zdassets.com`、`api/cdn/media.smooch.io`、`udesk.cn`）、风控/KYC/3DS/法币/验证码（`*.nsureapi.com`、`*.sardine.ai`、`*.withpersona.com`、`*.plaid.com`、`*.sumsub.com`、`privy.io`、`rain.xyz`、`moonpay.com`、`cardinalcommerce.com`、`geetest.com`、`alipayplus.com`）、云存储与 SDK CDN（`aliyuncs.com`、`d2r1yp2w7bby2u.cloudfront.net` [CleverTap]、`dka575ofm4ao0.cloudfront.net` [Statuspage]）；首次登录、开卡或提交 KYC 时，建议临时切单节点/全局同出口完成后再切回分流模式。
 
 ---
 

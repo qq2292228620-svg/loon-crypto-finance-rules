@@ -1,0 +1,26 @@
+# Singapore Finance Rules (新加坡自选)
+# Recommended Loon Policy Group: 新加坡自选
+# Total Rules: 15
+# Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
+# Layer Order: DOMAIN -> DOMAIN-SUFFIX -> IP-CIDR -> IP-CIDR6
+
+# === DOMAIN (14) ===
+# Starryblu
+DOMAIN,ai.openwork.chat
+DOMAIN,euidentify.pandaremit.com
+DOMAIN,h2static.wotransfer.com
+DOMAIN,item.pandaremit.com
+DOMAIN,jpidentify.pandaremit.com
+DOMAIN,p.pandaremit.com
+DOMAIN,pandaremit.udesk.cn
+DOMAIN,sgpidentify.pandaremit.com
+DOMAIN,starryblu-e2391.appspot.com
+DOMAIN,starryblu-e2391.firebaseapp.com
+DOMAIN,starryblu-e2391.firebaseio.com
+DOMAIN,starryblu-public.oss-accelerate.aliyuncs.com
+DOMAIN,static.pandaremit.com
+DOMAIN,static.wotransfer.com
+
+# === DOMAIN-SUFFIX (1) ===
+# Starryblu
+DOMAIN-SUFFIX,starryblu.com

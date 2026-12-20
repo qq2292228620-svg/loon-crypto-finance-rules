@@ -84,6 +84,27 @@ DISALLOWED_PUBLIC_SUFFIXES = frozenset(
         "sjv.io",
         "firebaseio.com",
         "gonexuslite.com",
+        "aliyuncs.com",
+        "oss-accelerate.aliyuncs.com",
+        "oss-ap-southeast-1.aliyuncs.com",
+        "oss-cn-hangzhou.aliyuncs.com",
+        "udesk.cn",
+        "geetest.com",
+        "qq.com",
+        "wechatpay.cn",
+        "jsdelivr.net",
+        "unpkg.com",
+        "mas.gov.sg",
+        "gov.sg",
+        "stripe.com",
+        "adyen.com",
+        "checkout.com",
+        "sumsub.com",
+        "onfido.com",
+        "jumio.com",
+        "sentry.io",
+        "sensorsdata.cn",
+        "appsflyer.com",
     }
 )
 
@@ -187,6 +208,14 @@ BUNDLES = [
         "services": [
             ("Maya (Philippines Bank / PayMaya)", "Maya.list"),
             ("Ethena Pay", "EthenaPay.list"),
+        ],
+    },
+    {
+        "output": RULES_DIR / "SG_Finance.list",
+        "title": "Singapore Finance Rules (新加坡自选)",
+        "policy_hint": "新加坡自选",
+        "services": [
+            ("Starryblu", "Starryblu.list"),
         ],
     },
 ]

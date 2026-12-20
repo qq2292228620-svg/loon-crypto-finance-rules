@@ -1,0 +1,19 @@
+# Name: Starryblu
+# Target Policy Group: 新加坡自选
+# Scope: Starryblu (WoTransfer Pte. Ltd., MAS MPI PS20200501, iOS 6736854716 / com.nextpls.starryblu), covering starryblu.com (www/sg/p/blog/static/sg-ocbc), WebView AI backend (ai.openwork.chat), APK-verified KYC/liveness endpoints (sgp/eu/jpidentify.pandaremit.com), exclusive OSS bucket (starryblu-public.oss-accelerate.aliyuncs.com), Firebase (starryblu-e2391), Udesk tenant (pandaremit.udesk.cn), and exact static/policy hosts (excludes broad pandaremit.com/wotransfer.com/nextpls.com suffixes, QA/dev Shanghai NLB hosts, and shared SDKs like GeeTest/Alipay+/WeChat Pay/Umeng)
+
+DOMAIN,ai.openwork.chat
+DOMAIN,euidentify.pandaremit.com
+DOMAIN,h2static.wotransfer.com
+DOMAIN,item.pandaremit.com
+DOMAIN,jpidentify.pandaremit.com
+DOMAIN,p.pandaremit.com
+DOMAIN,pandaremit.udesk.cn
+DOMAIN,sgpidentify.pandaremit.com
+DOMAIN,starryblu-e2391.appspot.com
+DOMAIN,starryblu-e2391.firebaseapp.com
+DOMAIN,starryblu-e2391.firebaseio.com
+DOMAIN,starryblu-public.oss-accelerate.aliyuncs.com
+DOMAIN,static.pandaremit.com
+DOMAIN,static.wotransfer.com
+DOMAIN-SUFFIX,starryblu.com

@@ -39,6 +39,12 @@ class TestDomainAndRuleValidation(unittest.TestCase):
             "sjv.io",
             "firebaseio.com",
             "gonexuslite.com",
+            "aliyuncs.com",
+            "oss-accelerate.aliyuncs.com",
+            "udesk.cn",
+            "geetest.com",
+            "sumsub.com",
+            "stripe.com",
         ):
             with self.subTest(suffix=suffix):
                 with self.assertRaises(ValueError):
