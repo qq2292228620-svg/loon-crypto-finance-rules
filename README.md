@@ -59,6 +59,14 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.3.0/rules/SG_Finance.list
 ```
 
+### 5. 币安自选策略组（27 条）
+覆盖：**Binance（币安主站、BNB Chain、官方镜像、静态 CDN、`saasexch.*` 与 AppsFlyer 精确归因域；已剔除停放与死域）**
+
+- **GitHub Raw（首选，自动追踪最新，5 分钟缓存）**：
+```text
+https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/Binance.list
+```
+
 ---
 
 ## Loon 添加方法与防截胡必读

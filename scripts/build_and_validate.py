@@ -218,6 +218,14 @@ BUNDLES = [
             ("Starryblu", "Starryblu.list"),
         ],
     },
+    {
+        "output": RULES_DIR / "Binance.list",
+        "title": "Binance Rules (币安自选)",
+        "policy_hint": "币安自选",
+        "services": [
+            ("Binance", "Binance.list"),
+        ],
+    },
 ]
 
 
