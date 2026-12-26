@@ -1,14 +1,12 @@
 # UK Crypto, Wallet & PayPal Rules (英国自选)
 # Recommended Loon Policy Group: 英国自选
-# Total Rules: 115
+# Total Rules: 119
 # Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
 # Layer Order: DOMAIN -> DOMAIN-SUFFIX -> IP-CIDR -> IP-CIDR6
 
-# === DOMAIN (45) ===
+# === DOMAIN (42) ===
 # Bitget Wallet (BitKeep)
 DOMAIN,account.morph.network
-DOMAIN,ant.drexaphongil.io
-DOMAIN,ant.klorvenathix.pro
 DOMAIN,api-app-grpc.wwmxd.vip
 DOMAIN,api-web.morph.network
 DOMAIN,api-web.wwmxd.info
@@ -24,7 +22,6 @@ DOMAIN,pay-api.morph.network
 DOMAIN,pay-openapi.morph.network
 DOMAIN,pay.morph.network
 DOMAIN,rpc-bgw.morph.network
-DOMAIN,tiger.zephrondaquil.co
 DOMAIN,wallet-activity.bitget.com
 # Krak & Kraken
 DOMAIN,628302a47eb2e700f58cdf5e.config.smooch.io
@@ -54,7 +51,7 @@ DOMAIN,braintree.zendesk.com
 DOMAIN,braintreepayments.zendesk.com
 DOMAIN,py.pl
 
-# === DOMAIN-SUFFIX (70) ===
+# === DOMAIN-SUFFIX (73) ===
 # Bitget Wallet (BitKeep)
 DOMAIN-SUFFIX,bgw.global
 DOMAIN-SUFFIX,bgw.live
@@ -85,6 +82,7 @@ DOMAIN-SUFFIX,bwb.live
 DOMAIN-SUFFIX,bwb.online
 DOMAIN-SUFFIX,bwb.site
 DOMAIN-SUFFIX,chainnear.com
+DOMAIN-SUFFIX,drexaphongil.io
 DOMAIN-SUFFIX,fluvenkarthon.info
 DOMAIN-SUFFIX,gasutopia.com
 DOMAIN-SUFFIX,jjdsn.biz
@@ -93,6 +91,7 @@ DOMAIN-SUFFIX,jjdsn.tech
 DOMAIN-SUFFIX,jjdsn.vip
 DOMAIN-SUFFIX,jjdsn.xyz
 DOMAIN-SUFFIX,keepshare.info
+DOMAIN-SUFFIX,klorvenathix.pro
 DOMAIN-SUFFIX,ljhsnzpc.com
 DOMAIN-SUFFIX,noxiaohao.com
 DOMAIN-SUFFIX,portal-web3.bitget.com
@@ -105,6 +104,7 @@ DOMAIN-SUFFIX,web3.bitget.ng
 DOMAIN-SUFFIX,web3.bitget.site
 DOMAIN-SUFFIX,web3.bitgetpro.site
 DOMAIN-SUFFIX,zaltrimondex.xyz
+DOMAIN-SUFFIX,zephrondaquil.co
 # Krak & Kraken
 DOMAIN-SUFFIX,cfbenchmarks.com
 DOMAIN-SUFFIX,krak.app
@@ -128,3 +128,10 @@ DOMAIN-SUFFIX,paypal.me
 DOMAIN-SUFFIX,paypalobjects.com
 DOMAIN-SUFFIX,paypalworld.com
 DOMAIN-SUFFIX,zettle.com
+
+# === IP-CIDR (4) ===
+# Bitget Wallet (BitKeep)
+IP-CIDR,8.212.117.80/32,no-resolve
+IP-CIDR,8.223.13.254/32,no-resolve
+IP-CIDR,8.223.13.45/32,no-resolve
+IP-CIDR,8.223.3.232/32,no-resolve

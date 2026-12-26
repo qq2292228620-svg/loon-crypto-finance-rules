@@ -159,6 +159,7 @@ LIVE_PROBE_PREFIXES = (
     "api-app-slow.",
     "conf.",
     "ant.",
+    "tiger.",
     "log.",
     "link.",
     "web3.",

@@ -1,7 +1,7 @@
 # Loon Crypto & Finance Routing Rules
 
 专为 **Loon（3.x）** 设计的交易所、加密钱包、跨境支付及海外数字银行订阅规则集（Remote Rule `.list`），按 **英国自选 / 欧盟自选 / 小众 / 新加坡自选** 四大策略组分流。
-全库规则均于 **2026-12-20** 经官方 CRX/APK 逆向解包、在线 `CONFIG_V2`/HTTPDNS 实弹解密、Cloudflare DoH、TLS 证书与 AASA 验签逐条核验，仅采用精确 `DOMAIN` / `DOMAIN-SUFFIX`，零 `DOMAIN-KEYWORD` 误杀、零停放/死壳/邮箱空域、零 `USER-AGENT` 失效规则。
+全库规则均于 **2026-12-20** 起经官方 CRX/APK 逆向解包、真机抓包、在线 `CONFIG_V2`/HTTPDNS 实弹解密、Cloudflare DoH、TLS 证书与 AASA 验签逐条核验，仅采用精确 `DOMAIN` / `DOMAIN-SUFFIX` 及经 TLS IP-SAN 证书实锤的 `IP-CIDR`（`no-resolve`），零 `DOMAIN-KEYWORD` 误杀、零停放/死壳/邮箱空域、零 `USER-AGENT` 失效规则。
 
 ---
 
@@ -11,7 +11,7 @@
 > - **首选 GitHub Raw**（`max-age=300`，仅 5 分钟缓存；自动追踪 `main` 最新更新，需在 Loon 中让 `raw.githubusercontent.com` 走代理更新）。
 > - 若国内直连 GitHub 超时，请使用下方 **jsDelivr 不可变版本镜像（`@v2.3.0`，`immutable` 永久一致，无边缘脏缓存漂移）**；请避免直接使用 `fastly.jsdelivr.net/...@main/...`，因其边缘缓存长达 12 小时且客户端缓存头最高 7 天（`max-age=604800`）。
 
-### 1. 英国自选策略组（115 条）
+### 1. 英国自选策略组（119 条）
 覆盖：**Kraken**、**Krak**、**Bitget Wallet (BitKeep)**、**PayPal（UK 与核心）**
 
 - **GitHub Raw（首选，自动追踪最新，5 分钟缓存）**：
@@ -73,7 +73,7 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 
 ### 方式一：Loon App 界面添加（推荐）
 1. 打开 Loon -> **配置** -> **订阅规则**（旧版称「远程规则」）-> 点击右上角 `+`。
-2. 粘贴上方四个 URL，**策略** 分别选择你本地已存在的 `英国自选`、`欧盟自选`、`小众` 和 `新加坡自选` 策略组（导入后可对照上方条数 `115 / 46 / 17 / 15` 核验是否同步到最新版）。
+2. 粘贴上方四个 URL，**策略** 分别选择你本地已存在的 `英国自选`、`欧盟自选`、`小众` 和 `新加坡自选` 策略组（导入后可对照上方条数 `119 / 46 / 17 / 15` 核验是否同步到最新版）。
 3. **规则优先级排查（必看）**：
    - Loon 官方规则匹配优先级为：**本地 `[Rule]` > 插件 `[Plugin]` 内规则 > 订阅规则 `[Remote Rule]` > `FINAL`**（目标为域名时先走域名规则，未命中才解析 IP 规则）。
    - 请将这四条拖动到**订阅规则列表最顶部**（位于所有第三方大规则集，如 `Global`、`Proxy`、机场自带规则之上）。
@@ -154,7 +154,7 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 
 ## 各服务覆盖边界与共享风控说明
 
-1. **Bitget Wallet**：采用业务子树隔离（`web3/portal-web3/wallet.bitget.com`、`wallet-activity.bitget.com`、`web3.bitget.{cloud,site,ng}`、`web3.bitgetpro.site`，**不接管 Bitget CEX 主站 `bitget.com` 及 CEX 静态域 `bgbstatic.com`/`bitgetimg.com`**），完整覆盖实弹解密 `CONFIG_V2` 拿到的默认第一主网关 `bitapi.vip`、日志/数据中心 `noxiaohao.com`、精准 7 条 `*.morph.network` 支付子域（绝不锁死开放 L2 公链后缀）、6 组现役引导/容灾马甲池 + 4 条精确 MPC 单主机（动态轮换域，发版必跑 `--live-audit`）、AASA 验签深链（`bgw.world`/`bgw.plus`/`bkapp.vip`/`bkcode.vip`/`bitgetwallet.onelink.me`/`bitkeep.onelink.me`）、`bwb.{global,live,online,site}`、`keepshare.info`、`chainnear.com`、`bitkeep.*`、`jjdsn.*`、`bitgetwallet.zendesk.com` 及 `bitkeep-29c02.firebaseio.com`。
+1. **Bitget Wallet**：采用业务子树隔离（`web3/portal-web3/wallet.bitget.com`、`wallet-activity.bitget.com`、`web3.bitget.{cloud,site,ng}`、`web3.bitgetpro.site`，**不接管 Bitget CEX 主站 `bitget.com` 及 CEX 静态域 `bgbstatic.com`/`bitgetimg.com`**），完整覆盖实弹解密 `CONFIG_V2` 拿到的默认第一主网关 `bitapi.vip`、日志/数据中心 `noxiaohao.com`、精准 7 条 `*.morph.network` 支付子域（绝不锁死开放 L2 公链后缀）、9 组现役引导/容灾马甲后缀（含 `drexaphongil.io`/`klorvenathix.pro`/`zephrondaquil.co`，发版必跑 `--live-audit`）、真机与 DigiCert IP-SAN 证书（`CN=8.223.3.232`）实锤的 4 个纯 IP 直连 HTTPS 网关（`8.212.117.80/32`、`8.223.3.232/32`、`8.223.13.45/32`、`8.223.13.254/32`）、AASA 验签深链（`bgw.world`/`bgw.plus`/`bkapp.vip`/`bkcode.vip`/`bitgetwallet.onelink.me`/`bitkeep.onelink.me`）、`bwb.{global,live,online,site}`、`keepshare.info`、`chainnear.com`、`bitkeep.*`、`jjdsn.*`、`bitgetwallet.zendesk.com` 及 `bitkeep-29c02.firebaseio.com`。
 2. **Krak & Kraken**：覆盖 `krak.app`/`krak.io`/`krak.money`、`kraken.com`、`kraken.onl`、`payward.com`、`cfbenchmarks.com`，精准 4 条短链（`k.xyz`、`k/p/w.k.xyz`），Krak 独占 AASA 深链 `kraken.pxf.io` 与 Concierge 后端 `krak.gonexuslite.com`，以及经实测/AASA 验签的 Kraken 独占客服/深链/云端节点（`kraken.zendesk.com`、`kraken1573777824.zendesk.com`、`payward.zendesk.com`、`628302a47eb2e700f58cdf5e.config.smooch.io`、`kraken/krakenpro/kwallet.onelink.me`、`kraken/krakenpro*.app.link`、以及真机冷启动捕获的 AWS `eu-west-1` 静态资源桶 `d1485turnoiw4i.cloudfront.net`）；已排除禁英国的 `xstocks.*`、无解析内网域 `kraken.zone`、开放 L2 链 `inkonchain.com` 与无关图片工具 `kraken.statuspage.io`。
 3. **PayPal**：聚焦英国主体与核心域（`paypal.com`、`paypalobjects.com`、`paypal.me`、官方 EV 证书短链 `py.pl`、`paypalworld.com`、`paypal-status.com`、`paypal-communication(s).com`、`paypal.co.uk`、`zettle.com` & 完整 `izettle.com` [覆盖 `oauth.izettle.com`]、`hyperwallet.com` 与 3 条现役 Braintree 核心域 + 2 条 Braintree Zendesk）；已剥离美区 `venmo.com`、中国区 `paypal.*.cn`、17 个非英国欧洲国别域、停放/办公域及实为 Poshmark 电商的 `paypal.onelink.me`（如另用英国 Xoom 可自行补充 `xoom.com`）。
 4. **OKX**：包含 `okx.com`（覆盖马耳他 MiCA 入口 `my.okx.com` / `eea.okx.com`）、HTTPDNS/DoH 引导控制面（`okx-httpdns.com`、`okx-doh.com`、`d1pplp9e0zqlzg.cloudfront.net`）、实弹解密 HTTPDNS 下发的一/二顺位钱包 API（精确 `wallet.okex.org` / `wallet.ouxyi.cash`，严排 `beta/web3pre.okex.org` 测试域）、`oklink.com`、`xlayer.tech`（X Layer 主网 RPC）、AASA 验签深链（`okx.onelink.me`、`okg.sjv.io`）、`oklink.gitbook.io`、精确 `static/wsdexpri.coinall.ltd` & `static.jingyunyilian.com`、现役官网备用镜像及 `okx-dns*.com`；已排除阿根廷站 `okx.ar`、`okg.com` 内网域、死域 `okex.com` 及第三方 `okx.eu`。
