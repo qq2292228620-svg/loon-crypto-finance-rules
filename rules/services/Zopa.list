@@ -1,10 +1,13 @@
 # Name: Zopa Bank
 # Target Policy Group: 英国自选
-# Scope: Zopa banking and app links, plus the retail finance account portal linked from www.zopa.com/contact.
-# The portal loads /static/js/main.js from the exact CloudFront distribution below.
-# Both www.zopa.com and zopa.onelink.me list BX6FAJ6K32.com.zopa.zeos in their Apple app association files.
+# Scope: Zopa Bank (iOS BX6FAJ6K32.com.zopa.zeos), covering zopa.com (live-captured mobile BFF/API/GraphQL/savings/ISA/credit-cards/loans/payments/chat/security/OTel and first-party ThreatMetrix CNAME cdna.zopa.com -> h-zopa.online-metrix.net), Apple AASA deep link (zopa.onelink.me), DivideBuy retail finance portal (accounts.dividebuy.co.uk & d3962wi9nixga4.cloudfront.net), live-captured Bud Financial transaction-enrichment asset CDN (assets.thisisbud.com), and Zopa's exclusive AppsFlyer iOS SDK v6 tenant hosts (h6wmjp.{inapps,launches,skadsdkless}.appsflyersdk.com).
+# Excludes shared multi-tenant risk/analytics/CMS hosts observed in live captures (h64.online-metrix.net, eu-aa.online-metrix.net, sr-client-cfg.amplitude.com, www.datocms-assets.com, app-analytics-services.com, device-provisioning.googleapis.com, googleads.g.doubleclick.net) to avoid cross-group routing conflicts.
 
 DOMAIN,accounts.dividebuy.co.uk
+DOMAIN,assets.thisisbud.com
 DOMAIN,d3962wi9nixga4.cloudfront.net
+DOMAIN,h6wmjp.inapps.appsflyersdk.com
+DOMAIN,h6wmjp.launches.appsflyersdk.com
+DOMAIN,h6wmjp.skadsdkless.appsflyersdk.com
 DOMAIN,zopa.onelink.me
 DOMAIN-SUFFIX,zopa.com

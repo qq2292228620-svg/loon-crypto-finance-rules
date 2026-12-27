@@ -1,10 +1,10 @@
 # UK Crypto, Wallet, PayPal & Banking Rules (英国自选)
 # Recommended Loon Policy Group: 英国自选
-# Total Rules: 141
+# Total Rules: 145
 # Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
 # Layer Order: DOMAIN -> DOMAIN-SUFFIX -> IP-CIDR -> IP-CIDR6
 
-# === DOMAIN (57) ===
+# === DOMAIN (61) ===
 # Altery
 DOMAIN,altery.onelink.me
 DOMAIN,altery.page.link
@@ -66,7 +66,11 @@ DOMAIN,braintreepayments.zendesk.com
 DOMAIN,py.pl
 # Zopa Bank
 DOMAIN,accounts.dividebuy.co.uk
+DOMAIN,assets.thisisbud.com
 DOMAIN,d3962wi9nixga4.cloudfront.net
+DOMAIN,h6wmjp.inapps.appsflyersdk.com
+DOMAIN,h6wmjp.launches.appsflyersdk.com
+DOMAIN,h6wmjp.skadsdkless.appsflyersdk.com
 DOMAIN,zopa.onelink.me
 
 # === DOMAIN-SUFFIX (80) ===

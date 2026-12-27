@@ -1,7 +1,7 @@
 # Loon Crypto & Finance Routing Rules
 
 专为 **Loon（3.x）** 设计的交易所、加密钱包、跨境支付及海外数字银行订阅规则集（Remote Rule `.list`），按 **英国自选 / 欧盟自选 / 小众 / 新加坡自选** 四大策略组分流。
-各服务的核验范围见下文。英国银行规则依据公开页面、HTTPS 响应和可用的 App 关联文件整理，未进行登录或交易测试。
+各服务的核验范围见下文。其中 Altery 与 Lloyds Bank 依据公开页面、TLS/HTTPS 响应和 App 关联文件整理；Zopa Bank 已结合 Loon iOS 真机请求记录补充实测核验。
 
 ---
 
@@ -11,7 +11,7 @@
 > - **首选 GitHub Raw**（`max-age=300`，仅 5 分钟缓存；自动追踪 `main` 最新更新，需在 Loon 中让 `raw.githubusercontent.com` 走代理更新）。
 > - 若国内直连 GitHub 超时，请使用下方 **jsDelivr 不可变版本镜像（`@v2.3.0`，`immutable` 永久一致，无边缘脏缓存漂移）**；请避免直接使用 `fastly.jsdelivr.net/...@main/...`，因其边缘缓存长达 12 小时且客户端缓存头最高 7 天（`max-age=604800`）。
 
-### 1. 英国自选策略组（141 条）
+### 1. 英国自选策略组（145 条）
 覆盖：**Altery**、**Kraken**、**Krak**、**Bitget Wallet (BitKeep)**、**PayPal（UK 与核心）**、**Lloyds Bank**、**Zopa Bank**
 
 > 英国组新增的银行与 Altery 规则请使用下方 GitHub Raw 链接。固定版本 `@v2.3.0` 不含这些更新。
@@ -71,7 +71,7 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 
 ### 方式一：Loon App 界面添加（推荐）
 1. 打开 Loon -> **配置** -> **订阅规则**（旧版称「远程规则」）-> 点击右上角 `+`。
-2. 粘贴上方四个 URL，**策略** 分别选择你本地已存在的 `英国自选`、`欧盟自选`、`小众` 和 `新加坡自选` 策略组（导入后可对照上方条数 `141 / 46 / 17 / 15` 核验是否同步到最新版）。
+2. 粘贴上方四个 URL，**策略** 分别选择你本地已存在的 `英国自选`、`欧盟自选`、`小众` 和 `新加坡自选` 策略组（导入后可对照上方条数 `145 / 46 / 17 / 15` 核验是否同步到最新版）。
 3. **规则优先级排查（必看）**：
    - Loon 官方规则匹配优先级为：**本地 `[Rule]` > 插件 `[Plugin]` 内规则 > 订阅规则 `[Remote Rule]` > `FINAL`**（目标为域名时先走域名规则，未命中才解析 IP 规则）。
    - 请将这四条拖动到**订阅规则列表最顶部**（位于所有第三方大规则集，如 `Global`、`Proxy`、机场自带规则之上）。
@@ -162,8 +162,8 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 
 - **Altery（12 条）**：基于公开网页、OV/TLS 证书、CSP 响应头、生产前端 JS（`app/business/sso/dashboard.altery.com` 与 `/n/` Angular）、CT 日志、Apple AASA / Android AssetLinks 与 Cloudflare DoH 实测整理（未接入真机登录或交易抓包）。`altery.com`（OV 证书 `O=ALTERY LTD`）覆盖主站、WebApp、API、SSO、企业端、静态资源、自建 Sentry、帮助中心、开发者文档、状态页及沙箱子域；`altery.io` 实测 `api.altery.io`（AWS API Gateway）活跃且 CT 子域结构与 `altery.com` 同源；`alteryconnect.com` 与 `altery.com` 共用同一 Cloudflare NS 与 Brevo 验证串，覆盖 Altery Connect 加密业务线及 `help.alteryconnect.com`；4 条深链（`altery.onelink.me`、`alterybusiness.onelink.me`、`altery.page.link`、`recary.page.link`）均经 AASA 与 AssetLinks 双向验签命中 `8FGPRTH647.com.recary.altery` / `com.recary.alterybusiness`；独占外部租户涵盖 Zendesk Pod 29（`alterysupport.zendesk.com`、`alteryconnect.zendesk.com`）、Statuspage（`altery.statuspage.io`、`jyz91t1thhwq.statuspage.io`）与 ReadMe（`altery.readme.io`）。已显式排除纯邮箱空域 `altery.co`、停放域 `recary.com`/`altery.co.uk`/`altery.uk`、已退役旧域 `recary.co.uk`、关闭租户 `altery.zendesk.com`、无关域 `alteryapi.com`/`altery.me`、重定向营销页 `yqjl6fbbm7wp.statuspage.io`，以及跨平台共享底座（`sumsub.com`、`plaid.com`、`stripe.com`、`checkout.com`、`cardpay.com`、`developer.tell.money`、`smooch.io`、`zdassets.com`、`appsflyer.com`、`clarity.ms`、`hubspot.com`）。
 - **Lloyds Bank（6 条）**：[官网](https://www.lloydsbank.com/)和[移动银行页面](https://www.lloydsbank.com/help-guidance/everyday-banking/mobile-banking-app/app-download.html)列出个人及企业网银、证券交易、车险报价和集团网站。用三个后缀匹配银行和证券域名，单独匹配车险跳转前后的主机及集团首页。企业网银返回欢迎页，当前测试网络下个人网银返回 403，官网和集团首页虽返回 200，页面标题却显示错误。
-- **Zopa Bank（4 条）**：`zopa.com` 覆盖官网、账户和认证子域。[官网](https://www.zopa.com/.well-known/apple-app-site-association)与 [OneLink](https://zopa.onelink.me/.well-known/apple-app-site-association) 的 Apple 关联文件均包含 `BX6FAJ6K32.com.zopa.zeos`。[客服页面](https://www.zopa.com/contact)指向 `accounts.dividebuy.co.uk`，该页面引用的 CloudFront 脚本返回 200。仅匹配这三个外部主机。
-- 以上测试只涉及公开入口，未覆盖真机登录、支付或风控流程。后缀规则可匹配其下的子域，未逐个测试所有子域。
+- **Zopa Bank（8 条）**：结合公开入口校验与 **Loon iOS 真机请求实测**整理。`zopa.com` 实测覆盖 20 个生产子域（`current-accounts-mobile-bff` / `creditcardsapi` / `graphql-api` / `move-your-money-mobile-bff` / `savings-ea-bff` / `view-your-money-mobile-bff` / `ai-payment-link-service-bff` / `chat-coordinator-service-bff` / `membership-hub` / `loansapi` / `investments-frontend-api` / `zopa-isa-wrapper-frontend-api` / `payments-card-api-gateway` / `security-service` / `push-notification-service` / `agent-platform-evidence-collection` / `tps-ae` / `tps-at` / `otel` 及 OV 证书 `Zopa Bank Ltd` 的第一方 ThreatMetrix 域 `cdna.zopa.com`）；[官网](https://www.zopa.com/.well-known/apple-app-site-association)与 [OneLink](https://zopa.onelink.me/.well-known/apple-app-site-association) 的 Apple 关联文件均包含 `BX6FAJ6K32.com.zopa.zeos`；[客服页面](https://www.zopa.com/contact)指向 `accounts.dividebuy.co.uk` 及其 CloudFront 脚本 `d3962wi9nixga4.cloudfront.net`；真机补充收口 Bud Financial 商户图标 CDN（`assets.thisisbud.com`）及 Zopa 独占 AppsFlyer iOS 归因租户主机（`h6wmjp.launches.appsflyersdk.com`、`h6wmjp.inapps.appsflyersdk.com`、`h6wmjp.skadsdkless.appsflyersdk.com`）。已显式排除真机捕获的跨平台共享风控/分析/CMS 域（`h64.online-metrix.net`、`eu-aa.online-metrix.net`、`sr-client-cfg.amplitude.com`、`www.datocms-assets.com`、`app-analytics-services.com`、`device-provisioning.googleapis.com`、`googleads.g.doubleclick.net`）。
+- 上述 Altery 与 Lloyds Bank 仅基于公开入口核验；Zopa Bank 已覆盖 iOS App 启动与常规账户浏览请求，未覆盖完整开户/大额转账风控链路。后缀规则可匹配其下的子域，未逐个测试所有子域。
 
 ## 各服务覆盖边界与共享风控说明
 
@@ -174,7 +174,7 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 5. **Bybit**：包含 `bybit.com`、`bybit.eu`、`bybit.nl`（旧域 301 跳转 `bybit.eu` 防首跳裂脑）、`bybit.org`/`bybit.cloud`（实测 V5 API 200）、`bybit-global.com`、`bybitglobal.com`、`bybitcard.com`、330MB 欧盟官方 APK SSL Pinning 硬编码集群（`byabcde.com`、`bybdc6.com`、`byd3c3.com`、`bybits.io`）、OV 证书（`WECHAIN FINTECH PTE LTD`）实锤全球/欧盟监控采集域（`ffbbbdc6d3c353211fe2ba39c9f744cd.com`、`ffe390afd658c19dcbf707e0597b846d.de`、`monitor-frontend-collector.a.bybit-aws.com`）、`static.bymj.io`、`byapis.com`、`bycsi.com`、`bytick.com`、`bycbe.com`，精确 `api.bybit.biz`（避开坏证书裸根）、客服 SDK（`bybit.ada.support`、`bybit.zendesk.com`）与 AASA 验签全球/欧盟深链（`bybit.onelink.me`、`bybit-eu.onelink.me`）；严禁混入美区合规体 `abfinance.com`/`byoresvc.com` 与内网测试域 `bitsvc.io`。
 6. **Maya & Ethena Pay**：`Maya.list` 包含 `maya.ph`、`mayabank.ph`、`paymaya.com`（已排除停放页 `paymaya.ph`）、AASA/Branch 验签深链 `paymaya.onelink.me`/`paymaya.app.link`/`paymaya-alternate.app.link`（已排除无关 `maya.app.link`）以及完整 Salesforce Service Cloud App 内客服租户 `onevoyager.*`（5 域）；`EthenaPay.list` 包含移动生产 API 网关 `ethenapay-api.co`、`ethena.fi`、独占客服租户 `ethenapay.zendesk.com`、`ethena-pay/ethena.ghost.io` 与 AASA 验签深链 `ethenapay.onelink.me`。
 7. **Starryblu**：覆盖 `starryblu.com` 全系（`www`/`sg`/`p`/`blog`/`static`/`sg-ocbc`）、WebView 生产 AI 后端 `ai.openwork.chat`、官方 Android APK `2.5.7` 实锤调用的 KYC/活体接口（`sgp/eu/jpidentify.pandaremit.com`）、协议与静态主机（`p/static/item.pandaremit.com`、`h2static/static.wotransfer.com`）、专属加速桶 `starryblu-public.oss-accelerate.aliyuncs.com`、激活客服租户 `pandaremit.udesk.cn` 及 Firebase 项目 `starryblu-e2391`；已刻意排除宽泛的 `pandaremit.com`/`wotransfer.com`/`nextpls.com` 后缀、熊猫速汇区域汇款后端（`prod/eu/us/jp/kr.pandaremit.com`）、上海 QA/Dev 测试域、杭州共享裸桶、仿冒停放域（`starryblue.com`/`starryblu.ph`/`wotransfer.co`/`wotransfer.web.app`/`pandaremit.cn`/`next-pls.com`）以及跨平台 SDK（极验 `geetest.com`、Alipay+、WeChat Pay、Umeng、阿里云 HTTPDNS）。
-8. **严禁锁死至单组的跨平台共享基础设施**：以下域名被四组内多个 App 或多钱包共同调用，绝不可硬绑定到单一策略组以免跨组互掐——多钱包支付网关与公链（`paydify.com`、通用公链后缀 `morph.network`/`morphl2.io`/`inkonchain.com`）、客服底座（`static/ekr.zdassets.com`、`api/cdn/media.smooch.io`、`udesk.cn`）、风控/KYC/3DS/法币/验证码（`*.nsureapi.com`、`*.sardine.ai`、`*.withpersona.com`、`*.plaid.com`、`*.sumsub.com`、`privy.io`、`rain.xyz`、`moonpay.com`、`cardinalcommerce.com`、`geetest.com`、`alipayplus.com`）、云存储与 SDK CDN（`aliyuncs.com`、`d2r1yp2w7bby2u.cloudfront.net` [CleverTap]、`dka575ofm4ao0.cloudfront.net` [Statuspage]）；首次登录、开卡或提交 KYC 时，建议临时切单节点/全局同出口完成后再切回分流模式。
+8. **严禁锁死至单组的跨平台共享基础设施**：以下域名被四组内多个 App 或多钱包共同调用，绝不可硬绑定到单一策略组以免跨组互掐——多钱包支付网关与公链（`paydify.com`、通用公链后缀 `morph.network`/`morphl2.io`/`inkonchain.com`）、客服底座（`static/ekr.zdassets.com`、`api/cdn/media.smooch.io`、`udesk.cn`）、风控/KYC/3DS/法币/验证码（`*.online-metrix.net`、`*.nsureapi.com`、`*.sardine.ai`、`*.withpersona.com`、`*.plaid.com`、`*.sumsub.com`、`privy.io`、`rain.xyz`、`moonpay.com`、`cardinalcommerce.com`、`geetest.com`、`alipayplus.com`）、云存储与 SDK CDN（`aliyuncs.com`、`www.datocms-assets.com`、`sr-client-cfg.amplitude.com`、`d2r1yp2w7bby2u.cloudfront.net` [CleverTap]、`dka575ofm4ao0.cloudfront.net` [Statuspage]）；首次登录、开卡或提交 KYC 时，建议临时切单节点/全局同出口完成后再切回分流模式。
 
 ---
 
