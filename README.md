@@ -14,7 +14,7 @@
 ### 1. 英国自选策略组（141 条）
 覆盖：**Altery**、**Kraken**、**Krak**、**Bitget Wallet (BitKeep)**、**PayPal（UK 与核心）**、**Lloyds Bank**、**Zopa Bank**
 
-> 英国组新增的银行与 Altery 规则请使用下方 GitHub Raw 链接。固定版本 `@v2.3.0` 不含这些更新，也不提供对应单服务文件。
+> 英国组新增的银行与 Altery 规则请使用下方 GitHub Raw 链接。固定版本 `@v2.3.0` 不含这些更新。
 
 - **GitHub Raw（首选，自动追踪最新，5 分钟缓存）**：
 ```text
@@ -94,10 +94,6 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 
 每条均为纯 URL 独立成行，手机端可直接整行复制粘贴进 Loon（如需国内不可变镜像，将前缀 `https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/` 替换为 `https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.3.0/`）：
 
-**Altery（英国自选）**
-```text
-https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/services/Altery.list
-```
 **Bitget Wallet（英国自选）**
 ```text
 https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/services/BitgetWallet.list
@@ -144,7 +140,7 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 ## 2026 合规节点避坑指南（英国 / 欧盟 MiCA / 小众组）
 
 ### 1. 英国自选（Altery / Kraken / Krak / Bitget Wallet / PayPal / Lloyds Bank / Zopa Bank）
-- **为何适合独立走英国**：Altery（`Altery Ltd`，英国 FCA EMI 牌照 `901037`）、Kraken 与 Krak（`Payward Ltd`）均在英国 FCA 监管下合法运营；Bitget Wallet 属自托管钱包不受英国 CEX 禁令限制（内嵌衍生品/法币受 FCA 金融推广规则约束）；英国区 PayPal（`PayPal UK Ltd`）搭配固定英国低风险/住宅 IP 体验最佳。若你的 Altery 账户归属欧盟塞浦路斯主体（`Altery EU Ltd`，CBC 牌照 `115.1.3.61`），可使用上方独立 `Altery.list` 单独指派至欧盟节点。
+- **为何适合独立走英国**：Altery（`Altery Ltd`，英国 FCA EMI 牌照 `901037`）、Kraken 与 Krak（`Payward Ltd`）均在英国 FCA 监管下合法运营；Bitget Wallet 属自托管钱包不受英国 CEX 禁令限制（内嵌衍生品/法币受 FCA 金融推广规则约束）；英国区 PayPal（`PayPal UK Ltd`）搭配固定英国低风险/住宅 IP 体验最佳。
 - **精准防反杀排除**：已显式排除**明确禁止英国零售用户的 `xstocks.fi` / `xstocks.com`**，并剥离了 17 个非英国欧洲大陆/瑞/挪 PayPal 国别域（`.eu/.lu/.de/.fr/...`），避免欧盟 PayPal 账户被误拐去英国出口触发 180 天风控冻结。若你的 PayPal 实为欧盟主体，请用上方 `PayPal.list` 拆回注册国固定 IP。
 
 ### 2. 欧盟自选（OKX / Bybit）
