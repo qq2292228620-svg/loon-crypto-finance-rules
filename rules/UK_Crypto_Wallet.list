@@ -1,10 +1,10 @@
-# UK Crypto, Wallet & PayPal Rules (英国自选)
+# UK Crypto, Wallet, PayPal & Banking Rules (英国自选)
 # Recommended Loon Policy Group: 英国自选
-# Total Rules: 119
+# Total Rules: 129
 # Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
 # Layer Order: DOMAIN -> DOMAIN-SUFFIX -> IP-CIDR -> IP-CIDR6
 
-# === DOMAIN (42) ===
+# === DOMAIN (48) ===
 # Bitget Wallet (BitKeep)
 DOMAIN,account.morph.network
 DOMAIN,api-app-grpc.wwmxd.vip
@@ -46,12 +46,20 @@ DOMAIN,kwallet.onelink.me
 DOMAIN,p.k.xyz
 DOMAIN,payward.zendesk.com
 DOMAIN,w.k.xyz
+# Lloyds Bank
+DOMAIN,lloyds.insuremotor.co.uk
+DOMAIN,www.lloyds.insuremotor.co.uk
+DOMAIN,www.lloydsbankinggroup.com
 # PayPal (UK & Core)
 DOMAIN,braintree.zendesk.com
 DOMAIN,braintreepayments.zendesk.com
 DOMAIN,py.pl
+# Zopa Bank
+DOMAIN,accounts.dividebuy.co.uk
+DOMAIN,d3962wi9nixga4.cloudfront.net
+DOMAIN,zopa.onelink.me
 
-# === DOMAIN-SUFFIX (73) ===
+# === DOMAIN-SUFFIX (77) ===
 # Bitget Wallet (BitKeep)
 DOMAIN-SUFFIX,bgw.global
 DOMAIN-SUFFIX,bgw.live
@@ -113,6 +121,10 @@ DOMAIN-SUFFIX,krak.money
 DOMAIN-SUFFIX,kraken.com
 DOMAIN-SUFFIX,kraken.onl
 DOMAIN-SUFFIX,payward.com
+# Lloyds Bank
+DOMAIN-SUFFIX,lloydsbank.co.uk
+DOMAIN-SUFFIX,lloydsbank.com
+DOMAIN-SUFFIX,lloydsbankdirectinvestmentsonline.co.uk
 # PayPal (UK & Core)
 DOMAIN-SUFFIX,braintree-api.com
 DOMAIN-SUFFIX,braintreegateway.com
@@ -128,6 +140,8 @@ DOMAIN-SUFFIX,paypal.me
 DOMAIN-SUFFIX,paypalobjects.com
 DOMAIN-SUFFIX,paypalworld.com
 DOMAIN-SUFFIX,zettle.com
+# Zopa Bank
+DOMAIN-SUFFIX,zopa.com
 
 # === IP-CIDR (4) ===
 # Bitget Wallet (BitKeep)

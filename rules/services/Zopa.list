@@ -1,0 +1,10 @@
+# Name: Zopa Bank
+# Target Policy Group: 英国自选
+# Scope: Zopa banking and app links, plus the retail finance account portal linked from www.zopa.com/contact.
+# The portal loads /static/js/main.js from the exact CloudFront distribution below.
+# Both www.zopa.com and zopa.onelink.me list BX6FAJ6K32.com.zopa.zeos in their Apple app association files.
+
+DOMAIN,accounts.dividebuy.co.uk
+DOMAIN,d3962wi9nixga4.cloudfront.net
+DOMAIN,zopa.onelink.me
+DOMAIN-SUFFIX,zopa.com

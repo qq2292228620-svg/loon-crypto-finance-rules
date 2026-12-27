@@ -185,12 +185,14 @@ LIVE_PROBE_PREFIXES = (
 BUNDLES = [
     {
         "output": RULES_DIR / "UK_Crypto_Wallet.list",
-        "title": "UK Crypto, Wallet & PayPal Rules (英国自选)",
+        "title": "UK Crypto, Wallet, PayPal & Banking Rules (英国自选)",
         "policy_hint": "英国自选",
         "services": [
             ("Bitget Wallet (BitKeep)", "BitgetWallet.list"),
             ("Krak & Kraken", "Krak_Kraken.list"),
+            ("Lloyds Bank", "LloydsBank.list"),
             ("PayPal (UK & Core)", "PayPal.list"),
+            ("Zopa Bank", "Zopa.list"),
         ],
     },
     {

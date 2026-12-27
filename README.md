@@ -1,7 +1,7 @@
 # Loon Crypto & Finance Routing Rules
 
 专为 **Loon（3.x）** 设计的交易所、加密钱包、跨境支付及海外数字银行订阅规则集（Remote Rule `.list`），按 **英国自选 / 欧盟自选 / 小众 / 新加坡自选** 四大策略组分流。
-全库规则均于 **2026-12-20** 起经官方 CRX/APK 逆向解包、真机抓包、在线 `CONFIG_V2`/HTTPDNS 实弹解密、Cloudflare DoH、TLS 证书与 AASA 验签逐条核验，仅采用精确 `DOMAIN` / `DOMAIN-SUFFIX` 及经 TLS IP-SAN 证书实锤的 `IP-CIDR`（`no-resolve`），零 `DOMAIN-KEYWORD` 误杀、零停放/死壳/邮箱空域、零 `USER-AGENT` 失效规则。
+各服务的核验范围见下文。英国银行规则依据公开页面、HTTPS 响应和可用的 App 关联文件整理，未进行登录或交易测试。
 
 ---
 
@@ -11,16 +11,14 @@
 > - **首选 GitHub Raw**（`max-age=300`，仅 5 分钟缓存；自动追踪 `main` 最新更新，需在 Loon 中让 `raw.githubusercontent.com` 走代理更新）。
 > - 若国内直连 GitHub 超时，请使用下方 **jsDelivr 不可变版本镜像（`@v2.3.0`，`immutable` 永久一致，无边缘脏缓存漂移）**；请避免直接使用 `fastly.jsdelivr.net/...@main/...`，因其边缘缓存长达 12 小时且客户端缓存头最高 7 天（`max-age=604800`）。
 
-### 1. 英国自选策略组（119 条）
-覆盖：**Kraken**、**Krak**、**Bitget Wallet (BitKeep)**、**PayPal（UK 与核心）**
+### 1. 英国自选策略组（129 条）
+覆盖：**Kraken**、**Krak**、**Bitget Wallet (BitKeep)**、**PayPal（UK 与核心）**、**Lloyds Bank**、**Zopa Bank**
+
+> 英国组新增的银行规则请使用下方 GitHub Raw 链接。固定版本 `@v2.3.0` 不含这次更新，也不提供这两份单服务文件。
 
 - **GitHub Raw（首选，自动追踪最新，5 分钟缓存）**：
 ```text
 https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/UK_Crypto_Wallet.list
-```
-- **jsDelivr（国内不可变版本镜像，推荐防脏缓存）**：
-```text
-https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.3.0/rules/UK_Crypto_Wallet.list
 ```
 
 ### 2. 欧盟自选策略组（46 条）
@@ -73,7 +71,7 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 
 ### 方式一：Loon App 界面添加（推荐）
 1. 打开 Loon -> **配置** -> **订阅规则**（旧版称「远程规则」）-> 点击右上角 `+`。
-2. 粘贴上方四个 URL，**策略** 分别选择你本地已存在的 `英国自选`、`欧盟自选`、`小众` 和 `新加坡自选` 策略组（导入后可对照上方条数 `119 / 46 / 17 / 15` 核验是否同步到最新版）。
+2. 粘贴上方四个 URL，**策略** 分别选择你本地已存在的 `英国自选`、`欧盟自选`、`小众` 和 `新加坡自选` 策略组（导入后可对照上方条数 `129 / 46 / 17 / 15` 核验是否同步到最新版）。
 3. **规则优先级排查（必看）**：
    - Loon 官方规则匹配优先级为：**本地 `[Rule]` > 插件 `[Plugin]` 内规则 > 订阅规则 `[Remote Rule]` > `FINAL`**（目标为域名时先走域名规则，未命中才解析 IP 规则）。
    - 请将这四条拖动到**订阅规则列表最顶部**（位于所有第三方大规则集，如 `Global`、`Proxy`、机场自带规则之上）。
@@ -108,6 +106,14 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 ```text
 https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/services/PayPal.list
 ```
+**Lloyds Bank（英国自选）**
+```text
+https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/services/LloydsBank.list
+```
+**Zopa Bank（英国自选）**
+```text
+https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/services/Zopa.list
+```
 **OKX（欧盟自选）**
 ```text
 https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/services/OKX.list
@@ -133,7 +139,7 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 
 ## 2026 合规节点避坑指南（英国 / 欧盟 MiCA / 小众组）
 
-### 1. 英国自选（Kraken / Krak / Bitget Wallet / PayPal）
+### 1. 英国自选（Kraken / Krak / Bitget Wallet / PayPal / Lloyds Bank / Zopa Bank）
 - **为何适合独立走英国**：Kraken 与 Krak 在英国 FCA（`Payward Ltd`）监管下合法运营；Bitget Wallet 属自托管钱包不受英国 CEX 禁令限制（内嵌衍生品/法币受 FCA 金融推广规则约束）；英国区 PayPal（`PayPal UK Ltd`）搭配固定英国低风险/住宅 IP 体验最佳。
 - **精准防反杀排除**：已显式排除**明确禁止英国零售用户的 `xstocks.fi` / `xstocks.com`**，并剥离了 17 个非英国欧洲大陆/瑞/挪 PayPal 国别域（`.eu/.lu/.de/.fr/...`），避免欧盟 PayPal 账户被误拐去英国出口触发 180 天风控冻结。若你的 PayPal 实为欧盟主体，请用上方 `PayPal.list` 拆回注册国固定 IP。
 
@@ -151,6 +157,12 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 - **实操建议**：固定使用低风险、稳定的新加坡单出口节点；首次开户、提交护照/人脸 KYC、申卡与绑定 Apple Pay / Google Pay 时建议临时切**全局同出口**（覆盖极验 `static.geetest.com` 与支付 token 验证），完成后切回分流模式。若同时使用 **Panda Remit（熊猫速汇）** 且汇款地区非新加坡，本规则已刻意避免写 `DOMAIN-SUFFIX,pandaremit.com` 以防误伤熊猫速汇多国路由。
 
 ---
+
+## 英国银行规则核验范围
+
+- **Lloyds Bank（6 条）**：[官网](https://www.lloydsbank.com/)和[移动银行页面](https://www.lloydsbank.com/help-guidance/everyday-banking/mobile-banking-app/app-download.html)列出个人及企业网银、证券交易、车险报价和集团网站。用三个后缀匹配银行和证券域名，单独匹配车险跳转前后的主机及集团首页。企业网银返回欢迎页，当前测试网络下个人网银返回 403，官网和集团首页虽返回 200，页面标题却显示错误。
+- **Zopa Bank（4 条）**：`zopa.com` 覆盖官网、账户和认证子域。[官网](https://www.zopa.com/.well-known/apple-app-site-association)与 [OneLink](https://zopa.onelink.me/.well-known/apple-app-site-association) 的 Apple 关联文件均包含 `BX6FAJ6K32.com.zopa.zeos`。[客服页面](https://www.zopa.com/contact)指向 `accounts.dividebuy.co.uk`，该页面引用的 CloudFront 脚本返回 200。仅匹配这三个外部主机。
+- 以上测试只涉及公开入口，未覆盖真机登录、支付或风控流程。后缀规则可匹配其下的子域，未逐个测试所有子域。
 
 ## 各服务覆盖边界与共享风控说明
 

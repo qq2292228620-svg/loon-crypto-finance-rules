@@ -1,0 +1,11 @@
+# Name: Lloyds Bank
+# Target Policy Group: 英国自选
+# Scope: Personal and business banking, app links, share dealing and public group site.
+# The motor quote link redirects to www. Keep other insurers and group brands separate.
+
+DOMAIN,lloyds.insuremotor.co.uk
+DOMAIN,www.lloyds.insuremotor.co.uk
+DOMAIN,www.lloydsbankinggroup.com
+DOMAIN-SUFFIX,lloydsbank.co.uk
+DOMAIN-SUFFIX,lloydsbank.com
+DOMAIN-SUFFIX,lloydsbankdirectinvestmentsonline.co.uk
