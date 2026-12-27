@@ -188,6 +188,7 @@ BUNDLES = [
         "title": "UK Crypto, Wallet, PayPal & Banking Rules (英国自选)",
         "policy_hint": "英国自选",
         "services": [
+            ("Altery", "Altery.list"),
             ("Bitget Wallet (BitKeep)", "BitgetWallet.list"),
             ("Krak & Kraken", "Krak_Kraken.list"),
             ("Lloyds Bank", "LloydsBank.list"),

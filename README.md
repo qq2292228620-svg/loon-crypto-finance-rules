@@ -11,10 +11,10 @@
 > - **首选 GitHub Raw**（`max-age=300`，仅 5 分钟缓存；自动追踪 `main` 最新更新，需在 Loon 中让 `raw.githubusercontent.com` 走代理更新）。
 > - 若国内直连 GitHub 超时，请使用下方 **jsDelivr 不可变版本镜像（`@v2.3.0`，`immutable` 永久一致，无边缘脏缓存漂移）**；请避免直接使用 `fastly.jsdelivr.net/...@main/...`，因其边缘缓存长达 12 小时且客户端缓存头最高 7 天（`max-age=604800`）。
 
-### 1. 英国自选策略组（129 条）
-覆盖：**Kraken**、**Krak**、**Bitget Wallet (BitKeep)**、**PayPal（UK 与核心）**、**Lloyds Bank**、**Zopa Bank**
+### 1. 英国自选策略组（141 条）
+覆盖：**Altery**、**Kraken**、**Krak**、**Bitget Wallet (BitKeep)**、**PayPal（UK 与核心）**、**Lloyds Bank**、**Zopa Bank**
 
-> 英国组新增的银行规则请使用下方 GitHub Raw 链接。固定版本 `@v2.3.0` 不含这次更新，也不提供这两份单服务文件。
+> 英国组新增的银行与 Altery 规则请使用下方 GitHub Raw 链接。固定版本 `@v2.3.0` 不含这些更新，也不提供对应单服务文件。
 
 - **GitHub Raw（首选，自动追踪最新，5 分钟缓存）**：
 ```text
@@ -71,7 +71,7 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 
 ### 方式一：Loon App 界面添加（推荐）
 1. 打开 Loon -> **配置** -> **订阅规则**（旧版称「远程规则」）-> 点击右上角 `+`。
-2. 粘贴上方四个 URL，**策略** 分别选择你本地已存在的 `英国自选`、`欧盟自选`、`小众` 和 `新加坡自选` 策略组（导入后可对照上方条数 `129 / 46 / 17 / 15` 核验是否同步到最新版）。
+2. 粘贴上方四个 URL，**策略** 分别选择你本地已存在的 `英国自选`、`欧盟自选`、`小众` 和 `新加坡自选` 策略组（导入后可对照上方条数 `141 / 46 / 17 / 15` 核验是否同步到最新版）。
 3. **规则优先级排查（必看）**：
    - Loon 官方规则匹配优先级为：**本地 `[Rule]` > 插件 `[Plugin]` 内规则 > 订阅规则 `[Remote Rule]` > `FINAL`**（目标为域名时先走域名规则，未命中才解析 IP 规则）。
    - 请将这四条拖动到**订阅规则列表最顶部**（位于所有第三方大规则集，如 `Global`、`Proxy`、机场自带规则之上）。
@@ -94,6 +94,10 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 
 每条均为纯 URL 独立成行，手机端可直接整行复制粘贴进 Loon（如需国内不可变镜像，将前缀 `https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/` 替换为 `https://fastly.jsdelivr.net/gh/qq2292228620-svg/loon-crypto-finance-rules@v2.3.0/`）：
 
+**Altery（英国自选）**
+```text
+https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/services/Altery.list
+```
 **Bitget Wallet（英国自选）**
 ```text
 https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/main/rules/services/BitgetWallet.list
@@ -139,8 +143,8 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 
 ## 2026 合规节点避坑指南（英国 / 欧盟 MiCA / 小众组）
 
-### 1. 英国自选（Kraken / Krak / Bitget Wallet / PayPal / Lloyds Bank / Zopa Bank）
-- **为何适合独立走英国**：Kraken 与 Krak 在英国 FCA（`Payward Ltd`）监管下合法运营；Bitget Wallet 属自托管钱包不受英国 CEX 禁令限制（内嵌衍生品/法币受 FCA 金融推广规则约束）；英国区 PayPal（`PayPal UK Ltd`）搭配固定英国低风险/住宅 IP 体验最佳。
+### 1. 英国自选（Altery / Kraken / Krak / Bitget Wallet / PayPal / Lloyds Bank / Zopa Bank）
+- **为何适合独立走英国**：Altery（`Altery Ltd`，英国 FCA EMI 牌照 `901037`）、Kraken 与 Krak（`Payward Ltd`）均在英国 FCA 监管下合法运营；Bitget Wallet 属自托管钱包不受英国 CEX 禁令限制（内嵌衍生品/法币受 FCA 金融推广规则约束）；英国区 PayPal（`PayPal UK Ltd`）搭配固定英国低风险/住宅 IP 体验最佳。若你的 Altery 账户归属欧盟塞浦路斯主体（`Altery EU Ltd`，CBC 牌照 `115.1.3.61`），可使用上方独立 `Altery.list` 单独指派至欧盟节点。
 - **精准防反杀排除**：已显式排除**明确禁止英国零售用户的 `xstocks.fi` / `xstocks.com`**，并剥离了 17 个非英国欧洲大陆/瑞/挪 PayPal 国别域（`.eu/.lu/.de/.fr/...`），避免欧盟 PayPal 账户被误拐去英国出口触发 180 天风控冻结。若你的 PayPal 实为欧盟主体，请用上方 `PayPal.list` 拆回注册国固定 IP。
 
 ### 2. 欧盟自选（OKX / Bybit）
@@ -158,8 +162,9 @@ https://raw.githubusercontent.com/qq2292228620-svg/loon-crypto-finance-rules/mai
 
 ---
 
-## 英国银行规则核验范围
+## 英国银行与数字金融规则核验范围
 
+- **Altery（12 条）**：基于公开网页、OV/TLS 证书、CSP 响应头、生产前端 JS（`app/business/sso/dashboard.altery.com` 与 `/n/` Angular）、CT 日志、Apple AASA / Android AssetLinks 与 Cloudflare DoH 实测整理（未接入真机登录或交易抓包）。`altery.com`（OV 证书 `O=ALTERY LTD`）覆盖主站、WebApp、API、SSO、企业端、静态资源、自建 Sentry、帮助中心、开发者文档、状态页及沙箱子域；`altery.io` 实测 `api.altery.io`（AWS API Gateway）活跃且 CT 子域结构与 `altery.com` 同源；`alteryconnect.com` 与 `altery.com` 共用同一 Cloudflare NS 与 Brevo 验证串，覆盖 Altery Connect 加密业务线及 `help.alteryconnect.com`；4 条深链（`altery.onelink.me`、`alterybusiness.onelink.me`、`altery.page.link`、`recary.page.link`）均经 AASA 与 AssetLinks 双向验签命中 `8FGPRTH647.com.recary.altery` / `com.recary.alterybusiness`；独占外部租户涵盖 Zendesk Pod 29（`alterysupport.zendesk.com`、`alteryconnect.zendesk.com`）、Statuspage（`altery.statuspage.io`、`jyz91t1thhwq.statuspage.io`）与 ReadMe（`altery.readme.io`）。已显式排除纯邮箱空域 `altery.co`、停放域 `recary.com`/`altery.co.uk`/`altery.uk`、已退役旧域 `recary.co.uk`、关闭租户 `altery.zendesk.com`、无关域 `alteryapi.com`/`altery.me`、重定向营销页 `yqjl6fbbm7wp.statuspage.io`，以及跨平台共享底座（`sumsub.com`、`plaid.com`、`stripe.com`、`checkout.com`、`cardpay.com`、`developer.tell.money`、`smooch.io`、`zdassets.com`、`appsflyer.com`、`clarity.ms`、`hubspot.com`）。
 - **Lloyds Bank（6 条）**：[官网](https://www.lloydsbank.com/)和[移动银行页面](https://www.lloydsbank.com/help-guidance/everyday-banking/mobile-banking-app/app-download.html)列出个人及企业网银、证券交易、车险报价和集团网站。用三个后缀匹配银行和证券域名，单独匹配车险跳转前后的主机及集团首页。企业网银返回欢迎页，当前测试网络下个人网银返回 403，官网和集团首页虽返回 200，页面标题却显示错误。
 - **Zopa Bank（4 条）**：`zopa.com` 覆盖官网、账户和认证子域。[官网](https://www.zopa.com/.well-known/apple-app-site-association)与 [OneLink](https://zopa.onelink.me/.well-known/apple-app-site-association) 的 Apple 关联文件均包含 `BX6FAJ6K32.com.zopa.zeos`。[客服页面](https://www.zopa.com/contact)指向 `accounts.dividebuy.co.uk`，该页面引用的 CloudFront 脚本返回 200。仅匹配这三个外部主机。
 - 以上测试只涉及公开入口，未覆盖真机登录、支付或风控流程。后缀规则可匹配其下的子域，未逐个测试所有子域。

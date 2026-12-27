@@ -1,0 +1,18 @@
+# Name: Altery
+# Target Policy Group: 英国自选
+# Scope: Altery Ltd (UK FCA EMI FRN 901037, iOS 6444398013 / com.recary.altery & iOS 6744960786 / com.recary.alterybusiness, Android com.recary.altery / com.altery.business) and Altery Connect group entities.
+# Covers altery.com (OV cert O=ALTERY LTD; www/app/api/business/sso/dashboard/my/master/embed/static/sentry/help/docs/status/sandbox), altery.io (live AWS API Gateway api.altery.io and matching CT structure), alteryconnect.com (same Cloudflare NS & Brevo verification; active help.alteryconnect.com), AASA & AssetLinks verified deep links (altery.onelink.me, alterybusiness.onelink.me, altery.page.link, recary.page.link -> 8FGPRTH647.com.recary.altery / com.recary.alterybusiness), exclusive Zendesk Pod-29 tenants (alterysupport.zendesk.com, alteryconnect.zendesk.com), live Statuspage hosts (altery.statuspage.io, jyz91t1thhwq.statuspage.io), and ReadMe docs tenant (altery.readme.io).
+# Excludes mail-only altery.co, parked recary.com / altery.co.uk / altery.uk, retired recary.co.uk (expired cert / dead API / empty index), closed altery.zendesk.com, unrelated alteryapi.com / altery.me, marketing redirect yqjl6fbbm7wp.statuspage.io, and shared SDKs (sumsub.com, plaid.com, stripe.com, checkout.com, cardpay.com, tell.money, smooch.io, zdassets.com, appsflyer.com, clarity.ms, hubspot.com).
+
+DOMAIN,altery.onelink.me
+DOMAIN,altery.page.link
+DOMAIN,altery.readme.io
+DOMAIN,altery.statuspage.io
+DOMAIN,alterybusiness.onelink.me
+DOMAIN,alteryconnect.zendesk.com
+DOMAIN,alterysupport.zendesk.com
+DOMAIN,jyz91t1thhwq.statuspage.io
+DOMAIN,recary.page.link
+DOMAIN-SUFFIX,altery.com
+DOMAIN-SUFFIX,altery.io
+DOMAIN-SUFFIX,alteryconnect.com

@@ -1,10 +1,20 @@
 # UK Crypto, Wallet, PayPal & Banking Rules (英国自选)
 # Recommended Loon Policy Group: 英国自选
-# Total Rules: 129
+# Total Rules: 141
 # Format: Loon Remote Rule (.list) - auto-generated from rules/services/*.list
 # Layer Order: DOMAIN -> DOMAIN-SUFFIX -> IP-CIDR -> IP-CIDR6
 
-# === DOMAIN (48) ===
+# === DOMAIN (57) ===
+# Altery
+DOMAIN,altery.onelink.me
+DOMAIN,altery.page.link
+DOMAIN,altery.readme.io
+DOMAIN,altery.statuspage.io
+DOMAIN,alterybusiness.onelink.me
+DOMAIN,alteryconnect.zendesk.com
+DOMAIN,alterysupport.zendesk.com
+DOMAIN,jyz91t1thhwq.statuspage.io
+DOMAIN,recary.page.link
 # Bitget Wallet (BitKeep)
 DOMAIN,account.morph.network
 DOMAIN,api-app-grpc.wwmxd.vip
@@ -59,7 +69,11 @@ DOMAIN,accounts.dividebuy.co.uk
 DOMAIN,d3962wi9nixga4.cloudfront.net
 DOMAIN,zopa.onelink.me
 
-# === DOMAIN-SUFFIX (77) ===
+# === DOMAIN-SUFFIX (80) ===
+# Altery
+DOMAIN-SUFFIX,altery.com
+DOMAIN-SUFFIX,altery.io
+DOMAIN-SUFFIX,alteryconnect.com
 # Bitget Wallet (BitKeep)
 DOMAIN-SUFFIX,bgw.global
 DOMAIN-SUFFIX,bgw.live
